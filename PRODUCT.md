@@ -27,6 +27,7 @@ A three-generation story no neighbour can copy: her grandfather Mansfield Seller
 ## Operating Context
 
 - **Stage 1 deliverables:** one responsive landing page, a 21+ age gate, founding-member signup, pre-order interest capture, a journey inquiry, a contact form wired to autoresponders, and a simple member login area. Phase 2 pages exist in the sitemap only.
+- **Who edits the site:** Art Smith Design does most of the editing. The client must be able to update vital info herself (wines, prices, release dates, pre-order and membership status, tour dates, contact details) as the business grows, without touching layout or motion.
 - **South Africa journey:** 2-11 December 2027 (Johannesburg, Kruger, Cape Town and the Winelands).
 
 ## Capabilities and Constraints

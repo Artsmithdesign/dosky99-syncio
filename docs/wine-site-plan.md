@@ -196,3 +196,38 @@ The prototype only has to answer one question: **does a bottle-led hero feel rig
 - The **impeccable** skill is installed in `.claude/skills/impeccable`, with its design-check hooks in `.claude/settings.json`. `PRODUCT.md` holds the product truth it reads.
 - **Stage 1's main goal is wine pre-order interest,** not membership. The mockup leads with *Join the circle*, so the hero CTA and the end state of the bottle story should become **pre-order interest** (e.g. "Reserve the first bottles"), with membership second. *Proposed; needs approval with section 11.*
 - **The site will be built in WordPress.** The bottle prototype will be plain HTML, JS and GSAP (+ three.js), with no React, so it can be enqueued in a custom theme or block without rewriting. The Vite scaffold just serves it during prototyping.
+
+## 14. WordPress architecture (proposed, 2026-12-20)
+
+**Who edits.** Art Smith Design does most of the editing. The client must be able to update vital info herself as the business grows: wines, prices, release dates, the pre-order and membership status, tour dates and contact details.
+
+**Research summary.** There's no maintained plugin that gives first-class React support in both the block editor and Elementor.
+- The shortcode embedders ([Embed React Build](https://bo.wordpress.org/plugins/embed-react-build/), [Embed React app](https://it.wordpress.org/plugins/embed-react-application/)) only show the app as an opaque box with no editable settings, and are either untested on recent WordPress or have unconfirmed block support.
+- **Block editor:** React is native for editing. For what visitors see, WordPress points to its Preact-based [Interactivity API](https://developer.wordpress.org/block-editor/reference-guides/interactivity-api/iapi-faq/).
+- **Elementor:** widgets are written in PHP; the usual pattern is for `render()` to output a container that a script mounts into ([docs](https://developers.elementor.com/docs/widgets/widget-rendering)).
+
+**Decision (proposed):** a custom plugin, `mc-motion`, built around a single **self-contained motion bundle**.
+
+1. **Motion bundle** (plain JS: GSAP + ScrollTrigger, three.js for the bottle). It exposes one function, `mount(el, options)`, and `unmount()`. It works without React, honours reduced motion, and lazy-loads three.js after the page's main content has loaded.
+2. **Three thin wrappers** that all mount the same bundle:
+   - a block (`block.json`, with a React editor UI and a script for the live page);
+   - an Elementor widget (PHP controls; `render()` outputs the container; the mount runs when Elementor's frontend starts, `elementor/frontend/init`);
+   - a shortcode, as a fallback for anything else.
+3. **Content lives in structured fields, not in the layout.** A *Wines* custom post type holds the vital info the client edits as a simple form, with no layout or motion to break:
+   - name and label (Mahogany Chappelle or Mansfield Cellars);
+   - varietal accent colour, chosen from the brand `var-*` tokens only;
+   - label image and tasting line;
+   - release status (coming / pre-order open / available) and the pre-order link.
+
+   A small *Site details* options page holds the tour dates, contact and social links. The bottle and the collection read from these, so new wines appear without design work.
+4. **Locked design, editable content.** Motion, layout and brand tokens live in the theme and plugin, under Art Smith Design's control. The client's role can edit the Wines entries, Site details and page text only.
+
+**Still open:**
+- whether to use Elementor or the block editor for page layout (the plugin supports both, so this can wait);
+- a classic or block theme;
+- hosting;
+- whether to use ACF or core custom fields for the Wines form.
+
+**Rejected:**
+- Shortcode-embed plugins: no editable settings and stale maintenance.
+- Headless WordPress with a React front end: Elementor and themes stop applying, the client loses visual editing and hosting gets more complex.
