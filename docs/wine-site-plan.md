@@ -1,7 +1,7 @@
 # Wine Brand Website: Motion-Led Exploration & Plan
 
-> Status: **Draft v0.2**. This is a direction and tooling plan. The inspiration videos have been reviewed (section 10).
-> The client's brand data (from the mockup) is still pending, so brand-specific sections are marked **[NEEDS MOCKUP]**.
+> Status: **Draft v0.3**. This is a direction and tooling plan. The inspiration videos have been reviewed (section 10).
+> Brand review done (section 11): proposed changes await approval.
 
 ---
 
@@ -138,3 +138,21 @@ They point most strongly to **Direction A (Heritage Cellar)**, styled like the e
 - Varietal switch (#2 + #1): a radial colour wipe recolours the page and swaps the arch scene. The bottle crossfades its label.
 - Depth (#3): floating grapes and leaves in parallax around the bottle, kept sparse.
 - Club and Visits (#5): image stickers and experience/booking cards.
+
+## 11. Brand review: proposed changes (PENDING APPROVAL)
+
+Sources: the *Mahogany Chappelle* design system (brand book, market research, both label identities, tokens) and the
+*Mahogany Chappelle website mockup* canvas (landing page "Cellar & Gold", age gate, phone, members, sitemap).
+
+**Cellar Editorial still fits.** The mockup already uses arches, oversized serif type, ghost outline words, a varietal
+carousel and slow luxury easing. The changes below adapt it to this brand.
+
+| # | Change | Why (source) |
+|---|---|---|
+| 1 | **Velvet-black ground, not cream.** Theme `mc` (#120D0E, crown gold #C6A15B) is the stage. Ivory and parchment only for the story and Mansfield chapters | Brand book: "`mc` (Velvet) is the default for web and social"; the mockup is built that way |
+| 2 | **The bottle lives inside the mockup's existing hero, not a new one.** It rises in the "Better [arch] with time." arch, then carries the varietal switch in *The Collection* | Keeps the approved layout and copy. Only the motion layer changes |
+| 3 | **Two bottles, two worlds.** A black-label Mahogany Chappelle bottle (flint glass for the whites and rosé) switches with a radial wipe in each **varietal accent** (`var-*` tokens). Mansfield Cellars gets its **own** handoff: a cream-label bottle on antique-green glass, with parchment, Cinzel type and a smoke-curl transition | Two-label architecture. "The crown is hers, the barrel is his" |
+| 4 | **Flat, engraved look; no glossy 3D gold.** The bottle is real 3D glass, but the labels are flat print with a subtle foil sheen. No chrome, no bloom, no gem gradients. Props are flat line-art grapes and leaves (1.5px stroke), not blurred photo-real fruit | Brand book: "no gradients, glossy gems or 3-D gold. This is the main fix for the AI look she wants to lose" |
+| 5 | **The prototype is a concept, not a final bottle.** It uses the existing concept labels (Crowned Monogram + Her Vineyard) on a generic bottle shape, labelled "concept", until she picks a logo direction and a producer | Canvas note: "No bottle mockups until she picks a logo direction"; bottle and label sizes come from the producer |
+| 6 | **Motion pacing: "confident host".** Celebratory but restrained. A pour and a toast in place of confetti, the three-dot divider as a loader, and one script moment per view | Voice: warm, assured, celebratory; persona: women 30–60 |
+| 7 | **Stage 1 scope.** The bottle story ends on *Become a founding member* (no cart). Commerce moves to Phase 2 | Stage 1 = landing page, age gate, signup and inquiry forms; direct-to-consumer shipping licensing is still open |
