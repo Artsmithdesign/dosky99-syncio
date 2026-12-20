@@ -190,3 +190,9 @@ The prototype only has to answer one question: **does a bottle-led hero feel rig
 1. One bottle (Rosé concept label) on a code-modelled bottle shape rises into the hero arch → *check:* 60fps on a mid-range phone profile, LCP < 2.5s.
 2. A scroll-driven turn of the bottle to its back label, then a varietal switch with an accent-colour wipe → *check:* each of the 5 labels shows its own `var-*` colour, and a reduced-motion version renders the static end state.
 3. Nothing else: no Mansfield scene, no image-sequence fallback, no site sections. Those wait until the client reacts to steps 1–2.
+
+## 13. Impeccable setup and new facts (2026-12-20)
+
+- The **impeccable** skill is installed in `.claude/skills/impeccable`, with its design-check hooks in `.claude/settings.json`. `PRODUCT.md` holds the product truth it reads.
+- **Stage 1's main goal is wine pre-order interest,** not membership. The mockup leads with *Join the circle*, so the hero CTA and the end state of the bottle story should become **pre-order interest** (e.g. "Reserve the first bottles"), with membership second. *Proposed; needs approval with section 11.*
+- **The site will be built in WordPress.** The bottle prototype will be plain HTML, JS and GSAP (+ three.js), with no React, so it can be enqueued in a custom theme or block without rewriting. The Vite scaffold just serves it during prototyping.
