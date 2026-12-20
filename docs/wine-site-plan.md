@@ -1,0 +1,140 @@
+# Wine Brand Website: Motion-Led Exploration & Plan
+
+> Status: **Draft v0.2**. This is a direction and tooling plan. The inspiration videos have been reviewed (section 10).
+> The client's brand data (from the mockup) is still pending, so brand-specific sections are marked **[NEEDS MOCKUP]**.
+
+---
+
+## 1. Goals
+
+1. A website where **motion is the main feature**, built around a responsive, interactive wine bottle.
+2. Every motion decision should fit the client's brand and **ideal customer profile (ICP)**.
+3. It must stay fast, accessible (`prefers-reduced-motion`) and work well on mobile. Many wine purchases start on a phone.
+
+## 2. Client inputs needed [NEEDS MOCKUP]
+
+| Input | Why it matters for motion |
+|---|---|
+| Brand name, wordmark, label artwork | Bottle label texture, logo reveal |
+| Palette and typefaces | Colour of the "pour", background gradients, type animation style |
+| Wine range (varietals, vintages, tasting notes, prices) | Bottle-swap carousel, tasting-note sections |
+| Story (estate, region, winemaker, founding year) | Scroll-told narrative chapters |
+| ICP (age, price point, buying channel, occasion) | How bold or how restrained the motion should be |
+| Calls to action (shop, club, visit, trade) | Where the bottle animation ends up |
+| Legal (age gate, shipping regions) | Required age-gate step before entry |
+
+## 3. Matching motion to the ICP: three directions
+
+Choose one direction, or blend two, once the mockup confirms who the customer is.
+
+### A. "Heritage Cellar": luxury and restrained
+*For an older, affluent, collector or gift-buying ICP. Pairs with premium estates and Old World styles.*
+- Dark, candle-lit palette. Slow, weighty easing (`power3.inOut`, 1.2–1.8s).
+- The bottle rotates slowly with the scroll under a moving key light (WebGL glass with real refraction).
+- Serif type that reveals line by line (SplitText masks). Cellar-door and vintage chapters are pinned as you scroll.
+- Micro-interactions: the cork eases out on the "Shop" hover, and the cursor carries a soft candle-glow light.
+
+### B. "Sunlit Vineyard": lifestyle and warm
+*For a 28–45 ICP who buys DTC and joins the wine club. Pairs with rosé, natural wine and New World styles.*
+- Light, sun-washed palette and parallax vineyard layers.
+- The bottle tilts as you scroll, and the wine "pours" into a glass that fills with the brand colour.
+- Tasting notes float in as illustrated fruit and botanicals (SVG morph or Lottie).
+- Bouncier easing, and the "Join the club" CTA shows a confetti-of-grapes moment.
+
+### C. "Bold Pop": playful and editorial
+*For a 21–35, social-first ICP that buys on impulse. Pairs with canned or label-forward brands.*
+- Bright flat colours and oversized kinetic type (marquee scroll).
+- Bottles swap with a spring-physics flip. Labels peel and shift colour per varietal.
+- A cursor-reactive bottle wobbles toward the pointer (spring and inertia), and the page is built for sharing.
+
+## 4. Hero feature: the responsive wine bottle
+
+A tiered build, so every device gets the best version it can handle:
+
+| Tier | Technique | When it's used |
+|---|---|---|
+| **1. WebGL 3D** | `three` + `@react-three/fiber` + `@react-three/drei` with a GLB bottle model, `MeshTransmissionMaterial` glass, an HDRI environment and an animated liquid fill (shader) | Desktop and capable mobile devices |
+| **2. Image sequence** | 60–120 pre-rendered frames (from Blender, or a Canva/AI render) drawn to `<canvas>` and scrubbed with ScrollTrigger, the Apple-product-page technique | Low-power devices, or if the 3D model isn't approved |
+| **3. Static and CSS** | A layered PNG bottle with a CSS transform and tilt | `prefers-reduced-motion`, no-JS fallback |
+
+**Scroll choreography for the hero (draft):**
+1. **0–15%:** The bottle rises out of darkness or mist, and the wordmark resolves (SplitText).
+2. **15–40%:** The bottle rotates 180° to show the back label, and the story chapter is pinned.
+3. **40–65%:** It tilts and pours, and the liquid fills a glass. The colour bleeds into the page background.
+4. **65–85%:** The varietal swap: the bottle morphs between wines in the range as their tasting notes stagger in.
+5. **85–100%:** The bottle settles into a product card, which becomes the **Shop / Join the Club** CTA.
+
+**Responsive behaviour:** `gsap.matchMedia()` sets separate choreography for desktop, tablet and mobile. Mobile uses shorter pins, no horizontal pinning, and device tilt (gyroscope) instead of the cursor.
+
+## 5. Recommended stack
+
+| Need | Tool | Notes |
+|---|---|---|
+| App shell | **React 18 + Vite** (already in this repo) | Move to Next.js or Astro later if SEO and commerce need SSR |
+| Scroll choreography | **GSAP + ScrollTrigger** (`gsap`, `@gsap/react` `useGSAP`) | Pinning, scrub and timelines. GSAP is now free, including its plugins (SplitText, MorphSVG, ScrollSmoother) |
+| Component and UI motion | **Motion** (formerly Framer Motion), `motion/react` | Hover, layout and presence animations, menus, the age gate, the cart drawer |
+| Smooth scrolling | **Lenis** (or GSAP ScrollSmoother) | Inertial scroll that keeps ScrollTrigger in sync |
+| 3D bottle | **three / @react-three/fiber / @react-three/drei** | GLB model, glass transmission material, environment lighting |
+| Illustrations | **Lottie** (`lottie-web` / dotLottie) or SVG + MorphSVG | Fruit and botanical tasting-note animations |
+| Commerce (later) | Shopify Storefront API, WooCommerce or Wix headless | Depends on the client's existing stack |
+
+**Rule of thumb:** GSAP owns anything driven by scroll or sequenced on a timeline. Motion owns component state (hover, mount and unmount, layout). Don't let both animate the same element.
+
+## 6. Capabilities added to Claude for this project
+
+| Added | What it covers | How |
+|---|---|---|
+| **Official GSAP agent skills** (8): core, timeline, scrolltrigger, plugins, react, performance, utils, frameworks | Correct ScrollTrigger, `useGSAP` cleanup, matchMedia, and performance rules | `npx skills add https://github.com/greensock/gsap-skills` (installed for this session; re-run the command in new sessions) |
+| **Context7 docs** for Motion (`/websites/motion_dev`) and R3F (`/pmndrs/react-three-fiber`) | Current, version-correct API usage | Already connected |
+| Already available: `design-taste-frontend`, `figma-implement-motion`, `figma-use-motion`, `figma-3d-transforms` | Anti-generic design taste, Figma motion handoff | Installed skills |
+| Already available: Canva, Unsplash and Figma connectors | Label mockups, mood boards, vineyard photography, design handoff | MCP connectors |
+| Optional: Motion Primitives (`/ibelick/motion-primitives`) | A ready-made animated text and component kit built on Motion | Copy-in components |
+| Optional: Blender (local) | Render the bottle GLB and the image sequence | Needs your machine, or a model supplied by the client or a 3D artist |
+
+## 7. Site map (draft)
+
+1. **Age gate**, with an animated cork-pop entrance
+2. **Hero**: the bottle scroll story (section 4)
+3. **Our story / estate**: pinned chapters, parallax landscape, timeline
+4. **The wines**: varietal swap, tasting notes, food pairings
+5. **Wine club / membership**: the benefits sequence and sign-up
+6. **Visit / events**: map and booking
+7. **Shop**: product grid with a Motion layout transition into the product detail page
+8. **Footer**: newsletter and socials
+
+## 8. Phases
+
+| Phase | Output |
+|---|---|
+| 0. Discovery | Confirm the brand data from the mockup, the ICP, and which direction (A/B/C) to take. Review the inspiration videos |
+| 1. Motion prototype | Hero bottle in **Tier 2 (image sequence)** plus scroll choreography, as a fast proof of feel |
+| 2. 3D upgrade | Tier 1 WebGL bottle with a glass material and liquid shader, with performance budgets checked on a mid-range phone |
+| 3. Full site build | Remaining sections, age gate, responsive matchMedia choreography, reduced-motion paths |
+| 4. Commerce and polish | Store integration, SEO, Lighthouse (aim for LCP under 2.5s), accessibility review |
+
+## 9. Performance and accessibility guardrails
+
+- Animate only `transform` and `opacity` on the DOM. Lazy-load the 3D canvas after LCP.
+- Keep the GLB under 1.5 MB (Draco/Meshopt compression) and image-sequence frames in WebP/AVIF under 40 KB each.
+- Use `gsap.matchMedia()` to serve a full reduced-motion alternative, not just a disabled one.
+- Pause the WebGL render loop when it's offscreen (`frameloop="demand"`).
+
+## 10. Inspiration references (watched: frames only, no audio)
+
+| # | Reference | What moves | Borrow |
+|---|---|---|---|
+| 1 | Dark, cinematic estate site ("Scarlet Oak / Sunset Blush / Ruby Reverie") | A bottle sits centred on a pedestal. A huge letter-spaced serif varietal name sits **behind** it. An arched "window" shows the vineyard or cellar, and the whole background crossfades for each wine. The bottle tips into a pour. A detail card fades in. The **arch expands into a full panel** as a portal transition to the next chapter | Arch-portal mask (`clip-path` + ScrollTrigger), per-wine background swap, bottle tilt/pour, letter-spaced title behind the product |
+| 2 | Light editorial shop ("Just relax, and go with the flow") | A circular **colour wipe** grows from the "Next" button and recolours the whole page to match the next wine (cream → claret → rosé). A horizontal bottle carousel slides in step | A radial `clip-path` theme wipe keyed to each wine's colour. Works on mobile too |
+| 3 | Coffee brand (not wine) | Floating, blurred, depth-of-field beans move in parallax. The product drops in. Giant ghosted background type. Product swaps | Floating **ingredient props** (grapes, leaves, cork, oak chips) at 3 depth layers with blur |
+| 4 | Franciacorta sparkling (Italian editorial) | Cream paper texture and high-contrast serif. **One bottle travels across sections** as you scroll: tilted left, then right, then upright. The tasting-notes section has a botanical sprig (colour, appearance, aroma, taste). Process cards cover harvest → ageing. A three-bottle line-up. Giant vertical ghost type | The **scroll-travelling bottle** (a GSAP Flip or shared timeline between pinned sections), the tasting-note layout and the method timeline |
+| 5 | Wine-tours studio ("WINE" hero) | Oversized display type with a bottle cut out over it, rounded image stickers, horizontal galleries, booking cards, warm yellow circular CTAs. (Its last frames are an unrelated ad and were ignored) | Type-and-bottle layering for the hero. The booking and experience cards suit a club or visits section |
+
+**What the references have in common:** they're product-centred, with **one hero bottle that stays on stage**. Large serif type sits behind the product. The backgrounds change colour and scene for each wine, while the bottle provides continuity. Transitions are masks and wipes, not cuts, and the pacing is slow and premium.
+They point most strongly to **Direction A (Heritage Cellar)**, styled like the editorial #4. #2's colour wipe can serve as the varietal-switch mechanic.
+
+**Recommended blended direction, "Cellar Editorial":**
+- Hero (#1 + #5): the bottle on a plinth, with an oversized, spaced serif wine name behind it and a vineyard seen through an arch.
+- Scroll (#4): the same bottle travels and rotates through Story → Tasting Notes → Method, in a pinned timeline.
+- Varietal switch (#2 + #1): a radial colour wipe recolours the page and swaps the arch scene. The bottle crossfades its label.
+- Depth (#3): floating grapes and leaves in parallax around the bottle, kept sparse.
+- Club and Visits (#5): image stickers and experience/booking cards.
