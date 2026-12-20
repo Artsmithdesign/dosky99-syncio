@@ -1,0 +1,253 @@
+// mc-motion: one self-contained bundle. WordPress renders the markup,
+// mount(el) enhances it. All wine text stays in the DOM.
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const TAU = Math.PI * 2;
+const FULL = "circle(150% at 50% 100%)";
+const NONE = "circle(0% at 50% 100%)";
+const smooth = (a, b, x) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+const mixNum = (a, b, t) => a + (b - a) * t;
+
+function webglAvailable() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+export function mount(el, options = {}) {
+  const heroAnchor = el.querySelector('[data-mc-anchor="hero"]');
+  const collAnchor = el.querySelector('[data-mc-anchor="collection"]');
+  const collection = el.querySelector("[data-mc-collection]");
+  const picks = [...el.querySelectorAll("[data-mc-pick]")];
+  const wines = [...el.querySelectorAll("[data-mc-wine]")];
+  const wipes = [...el.querySelectorAll("[data-mc-wipe]")];
+  const fallback = el.querySelector("[data-mc-fallback]");
+  const varietals = picks.map((b) => ({ ...b.dataset }));
+  const heroKey = heroAnchor.dataset.key;
+  const last = varietals.length - 1;
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const state = { rise: reduce ? 0 : 1, travel: 0, spin: 0 };
+  let active = 0;
+  let tl = null;
+  let scene3d = null;
+  let disposed = false;
+  let lastSig = "";
+
+  function setActive(i) {
+    if (i === active) return;
+    active = i;
+    picks.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+    fallback.src = varietals[i].label;
+  }
+
+  // Instant state, used by reduced motion.
+  function show(i) {
+    state.spin = i;
+    wipes.forEach((w, j) => gsap.set(w, { clipPath: j <= i ? FULL : NONE }));
+    wines.forEach((w, j) => gsap.set(w, { opacity: j === i ? 1 : 0, y: 0 }));
+    setActive(i);
+  }
+
+  const mm = gsap.matchMedia();
+  mm.add(
+    { motion: "(prefers-reduced-motion: no-preference)", still: "(prefers-reduced-motion: reduce)" },
+    (ctx) => {
+      if (ctx.conditions.still) {
+        show(active);
+        // No scroll-linked movement: the bottle changes place, it does not travel.
+        ScrollTrigger.create({
+          trigger: collection,
+          start: "top center",
+          end: "max",
+          onToggle: (s) => (state.travel = s.isActive ? 1 : 0),
+        });
+        return;
+      }
+
+      gsap.set(wipes, { clipPath: (j) => (j === 0 ? FULL : NONE) });
+      gsap.set(wines, { opacity: (j) => (j === 0 ? 1 : 0), y: (j) => (j === 0 ? 0 : 12) });
+
+      // Step 1b: the bottle travels from the hero arch into the collection
+      // arch, turning once; the label is swapped while it faces away.
+      ScrollTrigger.create({
+        trigger: collection,
+        start: "top bottom",
+        end: "top top",
+        scrub: true,
+        onUpdate: (s) => (state.travel = s.progress),
+      });
+
+      // Step 2: one turn per varietal, accent wipe across the arch.
+      tl = gsap.timeline({
+        // The scrubbed timeline keeps rendering after scrolling stops,
+        // so the active wine is read here, not in the trigger's onUpdate.
+        onUpdate: () => setActive(Math.round(state.spin)),
+        scrollTrigger: {
+          trigger: collection,
+          pin: true,
+          start: "top top",
+          end: () => "+=" + window.innerHeight * last,
+          scrub: 0.6,
+          // inertia: false snaps to the nearest wine, never flings past several.
+          snap: { snapTo: "labels", inertia: false, duration: { min: 0.2, max: 0.8 }, ease: "power2.inOut" },
+          invalidateOnRefresh: true,
+        },
+      });
+      tl.addLabel("v0", 0);
+      for (let i = 1; i <= last; i++) {
+        const at = i - 1;
+        tl.to(state, { spin: i, duration: 1, ease: "power1.inOut" }, at)
+          .to(wipes[i], { clipPath: FULL, duration: 0.7, ease: "power2.inOut" }, at + 0.15)
+          .to(wines[i - 1], { opacity: 0, y: -12, duration: 0.3, ease: "power1.in" }, at + 0.2)
+          .to(wines[i], { opacity: 1, y: 0, duration: 0.3, ease: "power1.out" }, at + 0.5)
+          .addLabel("v" + i, i);
+      }
+      return () => {
+        tl = null;
+      };
+    },
+  );
+
+  function onPick(e) {
+    const b = e.target.closest("[data-mc-pick]");
+    if (!b) return;
+    const i = picks.indexOf(b);
+    if (tl) {
+      window.scrollTo({ top: tl.scrollTrigger.labelToScroll("v" + i), behavior: "smooth" });
+    } else {
+      show(i);
+    }
+  }
+  el.addEventListener("click", onPick);
+
+  const form = el.querySelector("[data-mc-reserve]");
+  const note = el.querySelector("[data-mc-reserve-note]");
+  function onSubmit(e) {
+    e.preventDefault();
+    note.textContent = form.checkValidity()
+      ? "Concept prototype: nothing was sent."
+      : "Please enter an email address.";
+  }
+  form?.addEventListener("submit", onSubmit);
+
+  // Bottle pose from the two anchors and the scroll state.
+  function pose() {
+    const fit = (r) => ({ x: r.left + r.width / 2, bottom: r.bottom - r.height * 0.06, h: r.height * 0.84 });
+    const A = fit(heroAnchor.getBoundingClientRect());
+    const B = fit(collAnchor.getBoundingClientRect());
+    const t = state.travel;
+    const k = smooth(0, 1, t);
+    const h = mixNum(A.h, B.h, k);
+    const x = mixNum(A.x, B.x, k);
+    const y = mixNum(A.bottom, B.bottom, k) - h / 2 + state.rise * h * 0.18;
+    if (t < 1) {
+      return { x, y, h, rotation: t * TAU, from: heroKey, to: varietals[0].key, mix: smooth(0.35, 0.65, t) };
+    }
+    const s = state.spin;
+    const i = Math.min(Math.floor(s), last);
+    const j = Math.min(i + 1, last);
+    return {
+      x, y, h,
+      rotation: TAU + s * TAU,
+      from: varietals[i].key,
+      to: varietals[j].key,
+      mix: smooth(0.35, 0.65, s - i),
+    };
+  }
+
+  const canvas = document.createElement("canvas");
+  canvas.className = "mc-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+
+  const hud = options.showFps ? document.createElement("div") : null;
+  let frames = 0;
+  let renders = 0;
+  let since = performance.now();
+
+  function tick() {
+    frames++;
+    const p = pose();
+    const visible = p.y + p.h / 2 > 0 && p.y - p.h / 2 < window.innerHeight;
+    canvas.style.visibility = visible ? "visible" : "hidden";
+    canvas.style.opacity = String(1 - state.rise);
+    const sig = visible
+      ? [p.x.toFixed(1), p.y.toFixed(1), p.h.toFixed(1), p.rotation.toFixed(4), p.from, p.to, p.mix.toFixed(3)].join()
+      : "off";
+    if (visible && sig !== lastSig) {
+      scene3d.render(p);
+      renders++;
+    }
+    lastSig = sig;
+    if (hud) {
+      const now = performance.now();
+      if (now - since >= 1000) {
+        hud.textContent = `${Math.round((frames * 1000) / (now - since))} fps, ${renders} renders/s`;
+        frames = renders = 0;
+        since = now;
+      }
+    }
+  }
+
+  const ro = new ResizeObserver(() => {
+    scene3d?.resize(canvas.clientWidth, canvas.clientHeight);
+    lastSig = "";
+  });
+
+  function fail(err) {
+    if (err) console.error(err);
+    canvas.remove();
+    el.classList.add("mc-no-webgl");
+  }
+
+  async function load() {
+    try {
+      const { createBottleScene } = await import("./scene.js");
+      const s = await createBottleScene(canvas, varietals);
+      if (disposed) return s.dispose();
+      scene3d = s;
+      scene3d.resize(canvas.clientWidth, canvas.clientHeight);
+      ro.observe(canvas);
+      gsap.ticker.add(tick);
+      if (state.rise > 0) {
+        // The one authored load moment: the bottle rises into the arch.
+        gsap.to(state, { rise: 0, duration: 1.8, ease: "expo.out" });
+      }
+    } catch (err) {
+      fail(err);
+    }
+  }
+
+  if (webglAvailable()) {
+    el.appendChild(canvas);
+    if (hud) {
+      hud.className = "mc-hud";
+      el.appendChild(hud);
+    }
+    // Load three.js after first paint so it never blocks the headline.
+    requestAnimationFrame(() => setTimeout(load, 0));
+  } else {
+    fail();
+  }
+
+  return function unmount() {
+    disposed = true;
+    mm.revert();
+    gsap.ticker.remove(tick);
+    ro.disconnect();
+    el.removeEventListener("click", onPick);
+    form?.removeEventListener("submit", onSubmit);
+    scene3d?.dispose();
+    canvas.remove();
+    hud?.remove();
+  };
+}

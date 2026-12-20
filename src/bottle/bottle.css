@@ -1,0 +1,436 @@
+/* Mahogany Chappelle bottle prototype. Tokens from the client design system. */
+:root {
+  --velvet: #120d0e;
+  --raised: #1e1718;
+  --ink: #f3ebdd;
+  --ink-muted: #b9ae9e;
+  --gold: #c6a15b;
+  --gilt: #e3c98e;
+  --mahogany: #6b2a1f;
+  --bordeaux: #7a1f33;
+  --rule: #5a4a33;
+  --display: "Cormorant Garamond", "Times New Roman", serif;
+  --body: "Jost", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+  scrollbar-color: var(--rule) var(--velvet);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--velvet);
+}
+
+body {
+  margin: 0;
+  background: var(--velvet);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--mahogany);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 1px solid var(--gilt);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.mc {
+  position: relative;
+}
+
+/* Header */
+.mc-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  padding: 1.5rem clamp(1.25rem, 4vw, 3rem);
+}
+
+.mc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--gold);
+  text-decoration: none;
+  font: 500 0.9rem/1 var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Arch: the brand's portal shape. */
+.mc-arch {
+  position: relative;
+  display: block;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 85%, var(--bordeaux) 0%, #3a1018 45%, var(--raised) 100%);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+
+.mc-fallback {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  height: 70%;
+  width: auto;
+  transform: translateX(-50%);
+}
+
+.mc-js .mc-fallback {
+  display: none;
+}
+
+.mc-js .mc-no-webgl .mc-fallback {
+  display: block;
+}
+
+/* Hero */
+.mc-hero {
+  min-height: 100dvh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(1.25rem, 3vh, 2rem);
+  padding: 6rem clamp(1.25rem, 4vw, 3rem) 3rem;
+  text-align: center;
+}
+
+.mc-hero__title {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  column-gap: clamp(1rem, 3vw, 2.5rem);
+  width: 100%;
+  max-width: 76rem;
+  font-size: clamp(3.25rem, 9vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+}
+
+.mc-hero__word--a {
+  justify-self: end;
+}
+
+.mc-hero__word--b {
+  justify-self: start;
+}
+
+.mc-hero__title em {
+  font-style: italic;
+  color: var(--gilt);
+}
+
+.mc-arch--hero {
+  width: clamp(10rem, 19vw, 17rem);
+  height: min(calc(clamp(10rem, 19vw, 17rem) * 1.8), 62dvh);
+}
+
+.mc-hero__sub {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+/* Button: square, hairline-precise. */
+.mc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1.75rem;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  background: var(--gold);
+  color: var(--velvet);
+  font: 500 0.8125rem/1 var(--body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+}
+
+.mc-button:hover {
+  background: var(--gilt);
+  border-color: var(--gilt);
+}
+
+/* Collection */
+.mc-collection {
+  min-height: 100dvh;
+  display: grid;
+  align-items: center;
+  padding: 2rem clamp(1.25rem, 4vw, 3rem);
+  border-top: 1px solid var(--rule);
+}
+
+.mc-collection__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.mc-collection__title {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.mc-collection__stage {
+  margin: clamp(1.5rem, 5vh, 3rem) 0;
+}
+
+.mc-js .mc-collection__stage {
+  display: grid;
+}
+
+.mc-js .mc-wine {
+  grid-area: 1 / 1;
+}
+
+.mc-wine h3 {
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  line-height: 1;
+}
+
+.mc-wine p {
+  margin: 0.75rem 0 0;
+  max-width: 26rem;
+  color: var(--ink-muted);
+}
+
+.mc-collection__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-collection__nav button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: var(--ink-muted);
+  font: 400 0.875rem/1 var(--body);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+}
+
+.mc-collection__nav button:hover,
+.mc-collection__nav button[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.mc-collection__nav button[aria-pressed="true"] {
+  border-bottom-color: var(--gold);
+}
+
+.mc-arch--collection {
+  width: min(24rem, 38vw);
+  height: min(calc(min(24rem, 38vw) * 1.75), 82dvh);
+}
+
+.mc-wipe {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    110% 75% at 50% 88%,
+    var(--accent) 0%,
+    color-mix(in srgb, var(--accent) 45%, var(--velvet)) 55%,
+    var(--raised) 100%
+  );
+}
+
+/* Reserve */
+.mc-reserve {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: clamp(5rem, 14vh, 9rem) clamp(1.25rem, 4vw, 3rem);
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+
+.mc-reserve h2 {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.05;
+}
+
+.mc-reserve > p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.mc-reserve__form {
+  display: grid;
+  gap: 0.5rem;
+  width: min(100%, 30rem);
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.mc-reserve__form label {
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.mc-reserve__row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mc-reserve__row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--raised);
+  color: var(--ink);
+  font: inherit;
+}
+
+.mc-reserve__note {
+  min-height: 1.6em;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--gilt);
+}
+
+/* WebGL layer: fixed over the page, bottle placed on the arch anchors. */
+.mc-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.mc-concept {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 5;
+  margin: 0;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: rgba(18, 13, 14, 0.85);
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+}
+
+.mc-hud {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 6;
+  padding: 0.25rem 0.5rem;
+  background: #000;
+  color: #9f9;
+  font: 12px/1.4 ui-monospace, monospace;
+}
+
+/* Phones: stack the headline around the arch, arch above the copy. */
+@media (max-width: 720px) {
+  .mc-hero__title {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    row-gap: 0.75rem;
+  }
+
+  .mc-hero__word--a,
+  .mc-hero__word--b {
+    justify-self: center;
+  }
+
+  .mc-arch--hero {
+    width: min(44vw, 11rem);
+    height: min(calc(min(44vw, 11rem) * 1.75), 36dvh);
+  }
+
+  .mc-hero {
+    gap: 1rem;
+    padding-top: 4.5rem;
+  }
+
+  .mc-concept {
+    left: auto;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    font-size: 0.6875rem;
+  }
+
+  .mc-collection {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .mc-collection__inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 1.25rem;
+    text-align: center;
+  }
+
+  .mc-collection__copy {
+    order: 2;
+  }
+
+  .mc-collection__stage {
+    margin: 0.75rem 0 1rem;
+  }
+
+  .mc-wine p {
+    margin-inline: auto;
+  }
+
+  .mc-collection__nav {
+    justify-content: center;
+    gap: 0 0.875rem;
+  }
+
+  .mc-collection__nav button {
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+  }
+
+  .mc-arch--collection {
+    width: min(48vw, 12rem);
+    height: min(calc(min(48vw, 12rem) * 1.75), 44dvh);
+  }
+}

@@ -139,7 +139,7 @@ They point most strongly to **Direction A (Heritage Cellar)**, styled like the e
 - Depth (#3): floating grapes and leaves in parallax around the bottle, kept sparse.
 - Club and Visits (#5): image stickers and experience/booking cards.
 
-## 11. Brand review: proposed changes (PENDING APPROVAL)
+## 11. Brand review: proposed changes (APPROVED 2026-12-20)
 
 Sources: the *Mahogany Chappelle* design system (brand book, market research, both label identities, tokens) and the
 *Mahogany Chappelle website mockup* canvas (landing page "Cellar & Gold", age gate, phone, members, sitemap).
@@ -245,3 +245,19 @@ The prototype only has to answer one question: **does a bottle-led hero feel rig
 **Rejected:**
 - Shortcode-embed plugins: no editable settings and stale maintenance.
 - Headless WordPress with a React front end: Elementor and themes stop applying, the client loses visual editing and hosting gets more complex.
+
+## 15. Bottle prototype v1 (built 2026-12-20)
+
+Run `npm start`, open `/bottle.html` (add `?fps` for a frame counter). Code: `bottle.html`, `src/bottle/` (`mount.js` = `mount(el, options)` returning `unmount()`, `scene.js` = three.js bottle loaded lazily after first paint), assets in `public/mc/`.
+
+- Step 1: rosé bottle rises into the hero arch (one authored load moment, expo ease-out), then travels into the collection arch on scroll, turning once; the label swaps while it faces away.
+- Step 2: pinned collection, one turn per varietal, accent wipe across the arch, snaps to each wine. Nav buttons jump to a wine.
+- Reduced motion: no pin, no scroll-linked movement; buttons switch instantly. No WebGL: label artwork shown in the arch.
+- Markup is server-rendered and only enhanced, so the same JS mounts on WordPress block output.
+- Verified in headless Chromium (desktop 1440x900, iPhone 13, reduced motion, WebGL disabled): no console errors; nav, text and bottle stay in sync at every stop. Renders only when the pose changes (0 renders/s at rest).
+- Not yet verified: 60fps and LCP < 2.5s on a real mid-range phone (headless CPU rendering is not representative).
+- Placeholders until assets arrive: generic Bordeaux bottle shape for every varietal, glass tints, black capsule, no back label.
+
+## 16. Open: owner portal, commerce and CRM (raised 2026-12-20, not yet planned)
+
+The client wants a Shopify-like backend so she is not lost in WP admin: manage wines/products, pre-orders, members. Needs a decision on WooCommerce vs hosted wine commerce (e.g. Commerce7, which covers wine clubs and alcohol shipping compliance) before design. Pending: reference build from the Amete Home project, and approval of a written option set.

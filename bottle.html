@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#120D0E" />
+    <title>Mahogany Chappelle bottle prototype (concept)</title>
+    <link rel="icon" href="/mc/crest.svg" />
+    <script>document.documentElement.classList.add("mc-js");</script>
+    <script type="module" src="/src/bottle/main.js"></script>
+  </head>
+  <body>
+    <div class="mc" data-mc-motion>
+      <header class="mc-header">
+        <a class="mc-brand" href="#top">
+          <span>Mahogany Chappelle</span>
+        </a>
+      </header>
+
+      <main id="top">
+        <section class="mc-hero" aria-labelledby="mc-hero-title">
+          <h1 id="mc-hero-title" class="mc-hero__title">
+            <span class="mc-hero__word mc-hero__word--a">Better</span>
+            <span class="mc-arch mc-arch--hero" data-mc-anchor="hero" data-key="rose" aria-hidden="true">
+              <img class="mc-fallback" src="/mc/labels/rose.png" alt="" width="344" height="1040" />
+            </span>
+            <span class="mc-hero__word mc-hero__word--b">with <em>time.</em></span>
+          </h1>
+          <p class="mc-hero__sub">Three generations of patience, poured for the woman you are becoming. The first bottles are coming.</p>
+          <a class="mc-button" href="#reserve">Reserve the first bottles</a>
+        </section>
+
+        <section class="mc-collection" data-mc-collection aria-labelledby="mc-collection-title">
+          <div class="mc-collection__inner">
+            <div class="mc-collection__copy">
+              <h2 id="mc-collection-title" class="mc-collection__title">The collection</h2>
+              <div class="mc-collection__stage">
+                <article class="mc-wine" data-mc-wine>
+                  <h3>Brut Sparkling</h3>
+                  <p>Bubbles for the big news and the small wins.</p>
+                </article>
+                <article class="mc-wine" data-mc-wine>
+                  <h3>Chardonnay</h3>
+                  <p>Golden, round and poised. A white with presence.</p>
+                </article>
+                <article class="mc-wine" data-mc-wine>
+                  <h3>Rosé</h3>
+                  <p>Blush, bright and made for long brunches.</p>
+                </article>
+                <article class="mc-wine" data-mc-wine>
+                  <h3>Moscato</h3>
+                  <p>Soft, sweet and a little playful.</p>
+                </article>
+                <article class="mc-wine" data-mc-wine>
+                  <h3>Dessert Wine</h3>
+                  <p>A rich, slow finish to the evening.</p>
+                </article>
+              </div>
+              <ul class="mc-collection__nav" aria-label="Choose a wine">
+                <li><button type="button" data-mc-pick data-key="sparkling" data-label="/mc/labels/sparkling.png" data-accent="#EFE3C8" data-glass="#1F2B1C" aria-pressed="true">Sparkling</button></li>
+                <li><button type="button" data-mc-pick data-key="chardonnay" data-label="/mc/labels/chardonnay.png" data-accent="#E3C98E" data-glass="#6B5020" aria-pressed="false">Chardonnay</button></li>
+                <li><button type="button" data-mc-pick data-key="rose" data-label="/mc/labels/rose.png" data-accent="#E3A9A0" data-glass="#7A3A3C" aria-pressed="false">Rosé</button></li>
+                <li><button type="button" data-mc-pick data-key="moscato" data-label="/mc/labels/moscato.png" data-accent="#F0C48A" data-glass="#74501F" aria-pressed="false">Moscato</button></li>
+                <li><button type="button" data-mc-pick data-key="dessert" data-label="/mc/labels/dessert.png" data-accent="#D25A6E" data-glass="#3D0F1A" aria-pressed="false">Dessert</button></li>
+              </ul>
+            </div>
+            <div class="mc-arch mc-arch--collection" data-mc-anchor="collection" aria-hidden="true">
+              <span class="mc-wipe" data-mc-wipe style="--accent: #EFE3C8"></span>
+              <span class="mc-wipe" data-mc-wipe style="--accent: #E3C98E"></span>
+              <span class="mc-wipe" data-mc-wipe style="--accent: #E3A9A0"></span>
+              <span class="mc-wipe" data-mc-wipe style="--accent: #F0C48A"></span>
+              <span class="mc-wipe" data-mc-wipe style="--accent: #D25A6E"></span>
+              <img class="mc-fallback" data-mc-fallback src="/mc/labels/sparkling.png" alt="" width="344" height="1040" />
+            </div>
+          </div>
+        </section>
+
+        <section class="mc-reserve" id="reserve" aria-labelledby="mc-reserve-title">
+          <h2 id="mc-reserve-title">Reserve the first bottles.</h2>
+          <p>Leave your email and we will write the day pre-orders open.</p>
+          <form class="mc-reserve__form" data-mc-reserve novalidate>
+            <label for="mc-email">Email</label>
+            <div class="mc-reserve__row">
+              <input id="mc-email" type="email" name="email" autocomplete="email" required />
+              <button class="mc-button" type="submit">Reserve</button>
+            </div>
+            <p class="mc-reserve__note" data-mc-reserve-note role="status"></p>
+          </form>
+        </section>
+      </main>
+
+      <p class="mc-concept">Concept prototype. Bottle shape and glass are placeholders.</p>
+    </div>
+  </body>
+</html>
