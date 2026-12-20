@@ -258,6 +258,32 @@ Run `npm start`, open `/bottle.html` (add `?fps` for a frame counter). Code: `bo
 - Not yet verified: 60fps and LCP < 2.5s on a real mid-range phone (headless CPU rendering is not representative).
 - Placeholders until assets arrive: generic Bordeaux bottle shape for every varietal, glass tints, black capsule, no back label.
 
-## 16. Open: owner portal, commerce and CRM (raised 2026-12-20, not yet planned)
+## 16. Owner portal, commerce and CRM (PROPOSED 2026-12-20, awaiting approval)
 
-The client wants a Shopify-like backend so she is not lost in WP admin: manage wines/products, pre-orders, members. Needs a decision on WooCommerce vs hosted wine commerce (e.g. Commerce7, which covers wine clubs and alcohol shipping compliance) before design. Pending: reference build from the Amete Home project, and approval of a written option set.
+**Fact from the user:** she will ship wine directly to customers (DTC).
+
+**Why this changes the commerce choice:** DTC alcohol is regulated per destination state: a shipping license per state, registered products, age (21+) and address checks at checkout, adult signature on delivery, per-customer volume limits, and excise/sales tax reporting per state (Sovos ShipCompliant summary). A general store (WooCommerce, Shopify) does none of that by itself.
+
+**Blocking prerequisite (business/legal, not ours to decide):** who holds the licences? If the wine is made for her under custom crush, sources say she generally cannot sell DTC under the producer's licence and needs her own permits (or a lawful alternative). Her alcohol attorney or compliance provider must answer this before any checkout is built. Until then, Stage 1 stays "reserve interest", no payment.
+
+### Options
+
+| | A. Hosted wine DTC platform (Commerce7) + WordPress | B. Vinoshipper | C. WooCommerce + add-ons | D. Fully custom portal (Amete-style) |
+|---|---|---|---|---|
+| Her backend | Commerce7 admin: products, orders, club members, customer CRM, POS for tastings/tour events | Vinoshipper admin | WP admin + plugins | Our own screens |
+| Compliance | ShipCompliant connection (paid ShipCompliant account) | Vinoshipper sells in some states under its own model; legal debate (Virginia ruling) | Stitched: age gate + ShipToVerified + carrier plugin; no state licence/volume/tax engine found for Woo | We would own it: not acceptable risk |
+| Clubs / membership | Built in | Clubs supported | Subscriptions plugin | Build |
+| WordPress fit | Official open-source "Commerce7 for WordPress" plugin (tenant ID setup) | Embeds/links | Native | Native |
+| Our build effort | Low to medium | Low | High | Very high |
+
+### Recommendation: A
+
+- **Commerce7 is her "Shopify"** for products, stock, prices, orders, members and customer notes. It is built for wineries, so she learns one wine-specific admin, not WordPress plus five plugins.
+- **WordPress stays the story site** (motion, founder, journeys, Mansfield). The Wines post type keeps only story fields (accent, label art, tasting line, release status) plus the Commerce7 product link; price and stock live only in Commerce7 so nothing is entered twice.
+- **"Owner portal" layer (small, ours):** a branded WP dashboard home for her role with big tiles: Edit a wine, Site details, Open the shop admin (Commerce7), View pre-order list. Hide every other admin menu for her role. This gives the Amete-style simple portal feeling without rebuilding commerce or a CRM.
+- **Pre-order interest now:** capture reservations into Commerce7 customers (or a form that syncs there later), so the list is in her CRM from day one.
+
+### To verify before committing
+- Commerce7 pricing and whether its WordPress plugin works with a block theme (not checked).
+- Whether her licensing route allows Commerce7 + ShipCompliant, or points to B.
+- The Amete Home build (repo/artifact not yet shared) for portal patterns to reuse.
