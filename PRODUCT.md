@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-WordPress (confirmed by Art Smith Design, 2026-12-20). The custom motion (GSAP ScrollTrigger, WebGL bottle) must ship as framework-agnostic JavaScript that a custom theme or block can enqueue. This repo's React + Vite scaffold is a prototyping sandbox only. Theme type (classic theme or block theme) and hosting are undecided.
+WordPress (confirmed by Art Smith Design, 2026-12-20). The custom motion (GSAP ScrollTrigger, WebGL bottle) must ship as framework-agnostic JavaScript that a custom theme or block can enqueue. This repo's React + Vite scaffold is a prototyping sandbox only. Decided 2026-12-20: block editor (not Elementor), a block theme, and WordPress core custom fields with Block Bindings (ACF only if core proves insufficient). Hosting is undecided.
 
 ## Users
 
@@ -43,7 +43,7 @@ A three-generation story no neighbour can copy: her grandfather Mansfield Seller
   - **Commercial:** the producer or winemaker, varietal release dates, prices and bottle counts.
   - **Naming:** the membership name, and the final logo direction (the client is still choosing).
   - **Legal:** trademark status of the ® mark and clearance for *Mansfield Cellars*.
-  - **Platform:** WordPress theme type and hosting.
+  - **Platform:** hosting.
 
 ## Brand Commitments
 

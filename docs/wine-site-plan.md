@@ -209,7 +209,7 @@ The prototype only has to answer one question: **does a bottle-led hero feel rig
 **Decision (proposed):** a custom plugin, `mc-motion`, built around a single **self-contained motion bundle**.
 
 1. **Motion bundle** (plain JS: GSAP + ScrollTrigger, three.js for the bottle). It exposes one function, `mount(el, options)`, and `unmount()`. It works without React, honours reduced motion, and lazy-loads three.js after the page's main content has loaded.
-2. **Three thin wrappers** that all mount the same bundle:
+2. **Thin wrappers** that all mount the same bundle (the Elementor one is dropped; see Decided):
    - a block (`block.json`, with a React editor UI and a script for the live page);
    - an Elementor widget (PHP controls; `render()` outputs the container; the mount runs when Elementor's frontend starts, `elementor/frontend/init`);
    - a shortcode, as a fallback for anything else.
@@ -222,11 +222,25 @@ The prototype only has to answer one question: **does a bottle-led hero feel rig
    A small *Site details* options page holds the tour dates, contact and social links. The bottle and the collection read from these, so new wines appear without design work.
 4. **Locked design, editable content.** Motion, layout and brand tokens live in the theme and plugin, under Art Smith Design's control. The client's role can edit the Wines entries, Site details and page text only.
 
-**Still open:**
-- whether to use Elementor or the block editor for page layout (the plugin supports both, so this can wait);
-- a classic or block theme;
-- hosting;
-- whether to use ACF or core custom fields for the Wines form.
+**Decided (2026-12-20):**
+- **The block editor, not Elementor.** Elementor would only win if non-technical people were building layouts freely, and here the editor builds the pages and the client edits content. The block editor is the better fit:
+  - lighter pages, which matter for a page with heavy motion and the speed budget;
+  - the brand tokens map one to one into `theme.json`, so the colour and font pickers offer **only** brand colours and fonts;
+  - core block locking and locked patterns enforce "locked design, editable content";
+  - no extra plugin licence. The `mc-motion` plugin therefore drops its Elementor wrapper (block + shortcode only).
+- **A block theme** (`theme.json` holds the tokens; templates and patterns hold the layout).
+- **WordPress's built-in custom fields, with ACF as a fallback.** Wines fields are registered with `register_post_meta` (`show_in_rest: true`, keys with no leading underscore) and shown on the page through the **Block Bindings API**: core Heading, Paragraph, Image and Button blocks bind to the meta values ([Block Bindings docs](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-bindings/), [6.7 editor improvements](https://make.wordpress.org/core/2024/10/21/block-bindings-improvements-to-the-editor-experience-in-6-7/)).
+  - **What core doesn't give us:** a friendly form. The default Custom Fields box is a raw key/value list, and bindings are strings only (as of 6.9). So we build one small **"Wine details" sidebar panel** for the editor, with:
+    - a dropdown of the brand `var-*` accent colours;
+    - a media picker for the label image;
+    - a release-status dropdown;
+    - a pre-order link field.
+  - **Switch to ACF if:**
+    - the client needs repeating groups (for example a day-by-day tour itinerary);
+    - relationships between posts (for example wine ↔ journey);
+    - or the custom panel takes more work than an ACF field group would.
+
+**Still open:** hosting.
 
 **Rejected:**
 - Shortcode-embed plugins: no editable settings and stale maintenance.
