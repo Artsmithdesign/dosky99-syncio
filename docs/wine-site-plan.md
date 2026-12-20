@@ -156,3 +156,37 @@ carousel and slow luxury easing. The changes below adapt it to this brand.
 | 5 | **The prototype is a concept, not a final bottle.** It uses the existing concept labels (Crowned Monogram + Her Vineyard) on a generic bottle shape, labelled "concept", until she picks a logo direction and a producer | Canvas note: "No bottle mockups until she picks a logo direction"; bottle and label sizes come from the producer |
 | 6 | **Motion pacing: "confident host".** Celebratory but restrained. A pour and a toast in place of confetti, the three-dot divider as a loader, and one script moment per view | Voice: warm, assured, celebratory; persona: women 30–60 |
 | 7 | **Stage 1 scope.** The bottle story ends on *Become a founding member* (no cart). Commerce moves to Phase 2 | Stage 1 = landing page, age gate, signup and inquiry forms; direct-to-consumer shipping licensing is still open |
+
+## 12. Frameworks applied: design-taste + Karpathy guidelines
+
+**Design read:** a premium-consumer landing page for accomplished women aged 30–60, with a regal, celebratory "confident host" language, built on native CSS, GSAP ScrollTrigger and one WebGL bottle. It's an aesthetic family (luxury editorial), not a packaged design system.
+**Dials:** `DESIGN_VARIANCE 7` · `MOTION_INTENSITY 6` · `VISUAL_DENSITY 3` (the premium-consumer preset).
+
+### Where the brand overrides the taste defaults (documented, deliberate)
+- **Serif display (Cormorant Garamond, Cinzel):** the brand book names these fonts, so the serif rule's override applies.
+- **Black, gold and parchment palette:** named in the brand tokens, so the premium-palette override applies. The one beige-family ground (Mansfield parchment) is the brand's own.
+- **Dark-only:** the brand sets `mc` Velvet as the web default. There is no light mode, by brand decision.
+
+### Changes these frameworks call for in the client mockup (to raise with the designer)
+| Rule | What the mockup does now | Proposed fix |
+|---|---|---|
+| Page theme lock (one deliberate switch max) | Dark → ivory story → dark → parchment Mansfield → dark → ivory tastings | Keep **one** switch, for Mansfield (his world), using a strong smoke transition. Story and Tastings move to the dark `surface-raised` ground |
+| No duplicate CTA intent | "Join the circle", the "Join the founding circle" ring, "Become a founding member", "Reserve the first reds" and "Reserve my founding spot" | One label for the join intent everywhere (e.g. *Join the circle*); the form's submit can stay as is |
+| Hero subtext ≤ 20 words; ≤ 4 text elements | A lead line plus a ~30-word paragraph, and an eyebrow, the ring and two CTAs | One ≤ 20-word line, one primary CTA plus the ring |
+| Eyebrows ≤ 1 per 3 sections | 7 eyebrows across 9 sections | Keep the hero, Membership and Journeys eyebrows and drop the rest |
+| Zero em/en dashes | "Days 1–3", "Dec 2–11", "4–6", "7–10" | Hyphens |
+| Shape lock | Circle prev/next buttons; the brand reserves round for seals, avatars and capsule tops | Square 2px buttons, or document circles as a deliberate rule |
+| Original copy | "Go with the flow." echoes a reference site's headline | New line in the brand voice |
+| Middle-dot rationing | Several "a · b · c" strips | The brand's three-dot divider stays as its motif. Other dot strips become line breaks |
+
+### Build rules adopted
+- GSAP/ScrollTrigger and Three.js live in isolated components, never in the same component tree as Motion. Motion is only for UI state (menu, age gate, forms).
+- No `window` scroll listeners. Animate only `transform` and `opacity`. Every motion has a reduced-motion version. Self-host the fonts (no Google `<link>` in production). Use `min-h-[100dvh]`, not `h-screen`.
+- **No hand-drawn decorative SVGs.** The line-art grapes, leaves and smoke curl move to the **asset list** for the illustrator. (This replaces my earlier offer to draw them.)
+- Every animation has a one-sentence reason (storytelling, state change or feedback), or it's cut.
+
+### Simpler prototype (Karpathy: minimum that answers the question)
+The prototype only has to answer one question: **does a bottle-led hero feel right for this brand?**
+1. One bottle (Rosé concept label) on a code-modelled bottle shape rises into the hero arch → *check:* 60fps on a mid-range phone profile, LCP < 2.5s.
+2. A scroll-driven turn of the bottle to its back label, then a varietal switch with an accent-colour wipe → *check:* each of the 5 labels shows its own `var-*` colour, and a reduced-motion version renders the static end state.
+3. Nothing else: no Mansfield scene, no image-sequence fallback, no site sections. Those wait until the client reacts to steps 1–2.
