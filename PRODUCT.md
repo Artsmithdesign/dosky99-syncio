@@ -18,7 +18,7 @@ Secondary: red-wine drinkers and gift buyers drawn to a family story (Mansfield 
 ## Product Purpose
 
 Mahogany Chappelle is a Travel, Food and Wine house founded by Chudney Gadson (née Chappelle): two wine labels, a membership community, hosted tastings and wine journeys.
-**Stage 1 success = wine pre-order interest.** Founding membership signups, the South Africa 2027 tour inquiries and the contact form are secondary actions.
+**Stage 1 success = first-release interest sign-ups** (no payments; partner wineries sell and ship once commerce arrives in Phase 2). Founding membership signups, the South Africa 2027 tour inquiries and the contact form are secondary actions.
 
 ## Positioning
 
@@ -26,8 +26,8 @@ A three-generation story no neighbour can copy: her grandfather Mansfield Seller
 
 ## Operating Context
 
-- **Stage 1 deliverables:** one responsive landing page, a 21+ age gate, founding-member signup, pre-order interest capture, a journey inquiry, a contact form wired to autoresponders, and a simple member login area. Phase 2 pages exist in the sitemap only.
-- **Who edits the site:** Art Smith Design does most of the editing. The client must be able to update vital info herself (wines, prices, release dates, pre-order and membership status, tour dates, contact details) as the business grows, without touching layout or motion.
+- **Stage 1 deliverables:** one responsive landing page, a 21+ age gate, founding-member signup, first-release interest capture, partner/supplier registration, a FluentCRM contact list inside WordPress, a journey inquiry, a contact form wired to autoresponders, and a simple member login area. Phase 2 pages exist in the sitemap only.
+- **Who edits the site:** Art Smith Design does most of the editing. The client must be able to update vital info herself (wines, release dates, interest and membership status, tour dates, contact details) as the business grows, without touching layout or motion.
 - **South Africa journey:** 2-11 December 2027 (Johannesburg, Kruger, Cape Town and the Winelands).
 
 ## Capabilities and Constraints

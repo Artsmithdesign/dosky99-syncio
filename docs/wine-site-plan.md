@@ -280,5 +280,5 @@ Because partner wineries ship, the seller of record is most likely the winery, n
 
 **Check before 2a:** how money and branding flow between her and the winery (who sells, who is paid, revenue share). Licensees generally cannot share profits with unlicensed parties, so her alcohol attorney should approve the arrangement.
 
-### Copy note (needs approval)
-"Reserve the first bottles" can read as a purchase commitment. For an interest list, a safer label is "Join the first-release list" (button: "Join the list"). Not changed yet.
+### Copy (approved 2026-12-21)
+Interest-list CTA, no purchase language: hero button "Join the first pour"; sign-up section heading "The first pour is worth the wait." (echoes Better With Time); form button "Save my place". Alternatives kept on file: "Save me a seat at the table", "Be the first to taste". FluentCRM approved as the Phase 1 CRM.
