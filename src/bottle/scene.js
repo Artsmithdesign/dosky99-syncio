@@ -21,17 +21,27 @@ import {
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-export const BOTTLE_HEIGHT = 3.15; // model units
+// Proportions measured from the client's Bordeaux reference photo
+// (body width / height = 0.2385). Body radius is 0.5 model units.
+export const BOTTLE_HEIGHT = 4.193; // model units
 const BODY_R = 0.5;
 const LABEL_H = 1.45;
 const LABEL_ASPECT = 344 / 1040; // supplied label art
-const LABEL_CENTER = 0.97;
+const LABEL_CENTER = 1.35;
 
-// [radius, y] from the base up.
+// Glass, [radius, y] from the base up.
 const PROFILE = [
-  [0, 0], [0.47, 0], [0.5, 0.03], [0.5, 1.9], [0.49, 2.0], [0.45, 2.12],
-  [0.36, 2.24], [0.26, 2.34], [0.2, 2.42], [0.172, 2.5], [0.165, 2.6],
-  [0.165, 3.0], [0.18, 3.02], [0.18, 3.12], [0.16, 3.15], [0, 3.15],
+  [0, 0], [0.13, 0.004], [0.287, 0.021], [0.375, 0.042], [0.425, 0.063],
+  [0.466, 0.096], [0.483, 0.138], [0.49, 0.172], [0.4985, 0.411], [0.5, 2.642],
+  [0.491, 2.7], [0.473, 2.776], [0.4425, 2.843], [0.412, 2.893], [0.374, 2.944],
+  [0.335, 2.985], [0.29, 3.019], [0.26, 3.052], [0.232, 3.09], [0.211, 3.149],
+  [0.2025, 3.224], [0.195, 3.396], [0.185, 4.08], [0, 4.08],
+];
+
+// Capsule (foil), sits just outside the glass: long sleeve plus top bead.
+const CAPSULE = [
+  [0.2, 3.396], [0.19, 3.652], [0.182, 3.925], [0.186, 3.967], [0.194, 4.088],
+  [0.176, 4.168], [0.14, 4.185], [0, 4.193],
 ];
 
 export async function createBottleScene(canvas, varietals) {
@@ -44,7 +54,7 @@ export async function createBottleScene(canvas, varietals) {
   const pmrem = new PMREMGenerator(renderer);
   const room = new RoomEnvironment();
   scene.environment = pmrem.fromScene(room, 0.04).texture;
-  scene.environmentIntensity = 1;
+  scene.environmentIntensity = 1.2;
   room.dispose();
   pmrem.dispose();
 
@@ -69,7 +79,7 @@ export async function createBottleScene(canvas, varietals) {
   const glassColors = Object.fromEntries(varietals.map((v) => [v.key, new Color(v.glass)]));
 
   const glass = new MeshPhysicalMaterial({
-    roughness: 0.1,
+    roughness: 0.06,
     metalness: 0,
     clearcoat: 1,
     clearcoatRoughness: 0.05,
@@ -77,7 +87,7 @@ export async function createBottleScene(canvas, varietals) {
   // Flat print, no gloss: the label must read as paper, not foil.
   const paper = new MeshStandardMaterial({ roughness: 0.82, metalness: 0 });
   // Black foil capsule to match the black label on every varietal.
-  const foil = new MeshStandardMaterial({ color: 0x141011, roughness: 0.45, metalness: 0.4 });
+  const foil = new MeshStandardMaterial({ color: 0x0f0c0d, roughness: 0.6, metalness: 0.2 });
 
   const bottle = new Group();
   const half = BOTTLE_HEIGHT / 2;
@@ -90,8 +100,10 @@ export async function createBottleScene(canvas, varietals) {
     paper,
   );
   label.position.y = LABEL_CENTER - half;
-  const capsule = new Mesh(new CylinderGeometry(0.186, 0.172, 0.62, 64), foil);
-  capsule.position.y = 2.85 - half;
+  const capsule = new Mesh(
+    new LatheGeometry(CAPSULE.map(([r, y]) => new Vector2(r, y - half)), 96),
+    foil,
+  );
   bottle.add(label, capsule);
   scene.add(bottle);
 

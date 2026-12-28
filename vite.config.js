@@ -4,6 +4,8 @@ import { resolve } from "node:path";
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  // Relative URLs so the built demo runs from any folder (e.g. a hosted artifact).
+  base: "./",
   plugins: [react()],
   build: {
     rollupOptions: {

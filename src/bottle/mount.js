@@ -130,15 +130,6 @@ export function mount(el, options = {}) {
   }
   el.addEventListener("click", onPick);
 
-  const form = el.querySelector("[data-mc-reserve]");
-  const note = el.querySelector("[data-mc-reserve-note]");
-  function onSubmit(e) {
-    e.preventDefault();
-    note.textContent = form.checkValidity()
-      ? "Concept prototype: nothing was sent."
-      : "Please enter an email address.";
-  }
-  form?.addEventListener("submit", onSubmit);
 
   // Bottle pose from the two anchors and the scroll state.
   function pose() {
@@ -245,7 +236,6 @@ export function mount(el, options = {}) {
     gsap.ticker.remove(tick);
     ro.disconnect();
     el.removeEventListener("click", onPick);
-    form?.removeEventListener("submit", onSubmit);
     scene3d?.dispose();
     canvas.remove();
     hud?.remove();

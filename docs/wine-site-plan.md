@@ -282,3 +282,30 @@ Because partner wineries ship, the seller of record is most likely the winery, n
 
 ### Copy (approved 2026-12-21)
 Interest-list CTA, no purchase language: hero button "Join the first pour"; sign-up section heading "The first pour is worth the wait." (echoes Better With Time); form button "Save my place". Alternatives kept on file: "Save me a seat at the table", "Be the first to taste". FluentCRM approved as the Phase 1 CRM.
+
+## 17. Sign-up flow (designed 2026-12-28, in the demo)
+
+Section "The first pour is worth the wait." beside the Her Vineyard illustration. Two paths in one panel; one card shows at a time, focus moves to each step's heading, errors are written under the field.
+
+**Guest path (3 short steps)**
+1. Your place: email (required), "I am 21 or older." (required).
+2. Your pour: which wines are you waiting for? Chips, any number, may skip: Brut Sparkling, Chardonnay, Rosé, Moscato, Dessert Wine, Mansfield Cellars reds.
+3. A little about you: first name (optional); "What else should we save you a seat for?" Founding membership / The South Africa wine journey, December 2027 / Tastings and events; marketing consent (required).
+4. Done: "Your place is saved, {name}." and "We will write the day the {wines} are ready."
+
+**Partner path (1 step):** "Grow with us" for wineries, suppliers, venues and collaborators: type, company, name, email (required), message (optional). Done: "Thank you, {name}. Your introduction for {company} is with us."
+
+**FluentCRM mapping** (`toCrm()` in `src/bottle/signup.js`):
+- Guest: list `first-pour`; tags `interest`, `interest:<wine>` per pick, plus `founding-membership`, `south-africa-2027`, `tastings`; fields `age_confirmed`, `marketing_consent`.
+- Partner: list `partners`; tags `partner`, `partner:<type>`; fields `partner_status = new`, `message`.
+- WordPress build: double opt-in email from FluentCRM, then a welcome letter. No payments.
+
+## 18. Assets received 2026-12-28
+
+- Bordeaux bottle reference (photo): 3D bottle profile and capsule now measured from it; all glass is near-black like the reference, with a faint wine tint.
+- Client's earlier AI label mockups: shape reference only, not used as labels.
+- Her Vineyard flat illustration: `public/mc/her-vineyard.webp` (gold on transparent), used in the sign-up section.
+- Mansfield label: `public/mc/labels/mansfield.jpg`, cropped flat from the bottle photo, for the Mansfield handoff section (not built yet).
+- Logo deck reviewed: the Crest is recommended; the horizontal lockup (recoloured gold for the dark header) is now in the site header: `public/mc/logo-horizontal-gold.svg`.
+- Prompts for the remaining generated assets: `docs/asset-prompts.md`.
+- Demo hosted as a claude.ai artifact (private to the owner until shared).

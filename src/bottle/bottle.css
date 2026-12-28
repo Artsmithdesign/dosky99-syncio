@@ -65,6 +65,12 @@ h3 {
   padding: 1.5rem clamp(1.25rem, 4vw, 3rem);
 }
 
+.mc-brand img {
+  display: block;
+  width: auto;
+  height: clamp(2.25rem, 4vw, 3rem);
+}
+
 .mc-brand {
   display: inline-flex;
   align-items: center;
@@ -271,14 +277,16 @@ h3 {
   );
 }
 
-/* Reserve */
+/* First pour: sign-up flow */
 .mc-reserve {
   display: grid;
-  justify-items: center;
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 6rem);
+  max-width: 72rem;
+  margin: 0 auto;
   padding: clamp(5rem, 14vh, 9rem) clamp(1.25rem, 4vw, 3rem);
   border-top: 1px solid var(--rule);
-  text-align: center;
 }
 
 .mc-reserve h2 {
@@ -286,47 +294,234 @@ h3 {
   line-height: 1.05;
 }
 
-.mc-reserve > p {
-  margin: 0;
+.mc-reserve__intro > p {
+  margin: 1rem 0 0;
+  max-width: 28rem;
   color: var(--ink-muted);
 }
 
-.mc-reserve__form {
+.mc-reserve__art {
+  display: block;
+  width: min(100%, 22rem);
+  height: auto;
+  margin-top: 2.5rem;
+  opacity: 0.9;
+}
+
+.mc-flow {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.mc-step {
   display: grid;
   gap: 0.5rem;
-  width: min(100%, 30rem);
-  margin-top: 1rem;
-  text-align: left;
-}
-
-.mc-reserve__form label {
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
-}
-
-.mc-reserve__row {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.mc-reserve__row input {
-  flex: 1;
-  min-width: 0;
-  min-height: 3rem;
-  padding: 0 1rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
   border: 1px solid var(--rule);
   border-radius: 2px;
   background: var(--raised);
-  color: var(--ink);
-  font: inherit;
+  transition: opacity 0.45s var(--ease-out), translate 0.45s var(--ease-out);
 }
 
-.mc-reserve__note {
-  min-height: 1.6em;
+.mc-step[hidden] {
+  display: none;
+}
+
+@starting-style {
+  .mc-step {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+.mc-step h3 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+  outline: none;
+}
+
+.mc-step__count {
+  margin: 0;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.mc-step__lead {
+  margin: -0.5rem 0 0.5rem;
+  color: var(--ink-muted);
+}
+
+.mc-step label,
+.mc-step legend {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.mc-step fieldset {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.mc-step legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+}
+
+.mc-opt {
+  color: var(--ink-muted);
+  opacity: 0.75;
+}
+
+.mc-step input[type="email"],
+.mc-step input[type="text"],
+.mc-step select,
+.mc-step textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--velvet);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.mc-step textarea {
+  resize: vertical;
+}
+
+.mc-step [aria-invalid="true"] {
+  border-color: #d25a6e;
+}
+
+.mc-err {
+  min-height: 0;
   margin: 0;
   font-size: 0.875rem;
+  color: #f0a3b0;
+}
+
+.mc-err:empty {
+  display: none;
+}
+
+.mc-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding-top: 0.5rem;
+  cursor: pointer;
+}
+
+.mc-check input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--gold);
+}
+
+.mc-check span {
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+
+/* Wine choices: toggle chips, square like every control. */
+.mc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mc-chips label {
+  position: relative;
+  cursor: pointer;
+}
+
+.mc-chips input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.mc-chips span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+  transition: color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), background-color 0.3s var(--ease-out);
+}
+
+.mc-chips input:checked + span {
+  border-color: var(--gold);
+  background: rgba(198, 161, 91, 0.12);
+  color: var(--ink);
+}
+
+.mc-chips input:focus-visible + span {
+  outline: 1px solid var(--gilt);
+  outline-offset: 3px;
+}
+
+.mc-step__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.mc-step__actions .mc-button:only-child {
+  margin-left: auto;
+}
+
+.mc-link {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--gilt);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--rule);
+  cursor: pointer;
+}
+
+.mc-link:hover {
+  text-decoration-color: var(--gilt);
+}
+
+.mc-done p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.mc-note {
+  font-size: 0.875rem;
+  color: var(--gilt) !important;
+}
+
+.mc-flow__switch {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+}
+
+.mc-flow__switch[hidden] {
+  display: none;
 }
 
 /* WebGL layer: fixed over the page, bottle placed on the arch anchors. */
@@ -366,6 +561,12 @@ h3 {
 }
 
 /* Phones: stack the headline around the arch, arch above the copy. */
+@media (prefers-reduced-motion: reduce) {
+  .mc-step {
+    transition: none;
+  }
+}
+
 @media (max-width: 720px) {
   .mc-hero__title {
     grid-template-columns: 1fr;
@@ -427,6 +628,14 @@ h3 {
   .mc-collection__nav button {
     font-size: 0.8125rem;
     letter-spacing: 0.04em;
+  }
+
+  .mc-reserve {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-reserve__art {
+    display: none;
   }
 
   .mc-arch--collection {

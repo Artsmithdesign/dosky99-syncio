@@ -6,7 +6,8 @@
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#120D0E" />
     <title>Mahogany Chappelle bottle prototype (concept)</title>
-    <link rel="icon" href="/mc/crest.svg" />
+    <meta name="claude:search" content="Concept landing page for a wine brand on a velvet-black ground. A 3D wine bottle rises into an arched portal, then turns through five wines as you scroll, with a colour wipe for each. Ends in a three-step sign-up for a first-release interest list and a partner introduction form. Motion website prototype, scroll-driven product showcase." />
+    <link rel="icon" href="mc/crest.svg" />
     <script>document.documentElement.classList.add("mc-js");</script>
     <script type="module" src="/src/bottle/main.js"></script>
   </head>
@@ -14,7 +15,7 @@
     <div class="mc" data-mc-motion>
       <header class="mc-header">
         <a class="mc-brand" href="#top">
-          <span>Mahogany Chappelle</span>
+          <img src="mc/logo-horizontal-gold.svg" alt="Mahogany Chappelle Wines, Better With Time" width="1010" height="240" />
         </a>
       </header>
 
@@ -23,7 +24,7 @@
           <h1 id="mc-hero-title" class="mc-hero__title">
             <span class="mc-hero__word mc-hero__word--a">Better</span>
             <span class="mc-arch mc-arch--hero" data-mc-anchor="hero" data-key="rose" aria-hidden="true">
-              <img class="mc-fallback" src="/mc/labels/rose.png" alt="" width="344" height="1040" />
+              <img class="mc-fallback" src="mc/labels/rose.png" alt="" width="344" height="1040" />
             </span>
             <span class="mc-hero__word mc-hero__word--b">with <em>time.</em></span>
           </h1>
@@ -58,11 +59,11 @@
                 </article>
               </div>
               <ul class="mc-collection__nav" aria-label="Choose a wine">
-                <li><button type="button" data-mc-pick data-key="sparkling" data-label="/mc/labels/sparkling.png" data-accent="#EFE3C8" data-glass="#1F2B1C" aria-pressed="true">Sparkling</button></li>
-                <li><button type="button" data-mc-pick data-key="chardonnay" data-label="/mc/labels/chardonnay.png" data-accent="#E3C98E" data-glass="#6B5020" aria-pressed="false">Chardonnay</button></li>
-                <li><button type="button" data-mc-pick data-key="rose" data-label="/mc/labels/rose.png" data-accent="#E3A9A0" data-glass="#7A3A3C" aria-pressed="false">Rosé</button></li>
-                <li><button type="button" data-mc-pick data-key="moscato" data-label="/mc/labels/moscato.png" data-accent="#F0C48A" data-glass="#74501F" aria-pressed="false">Moscato</button></li>
-                <li><button type="button" data-mc-pick data-key="dessert" data-label="/mc/labels/dessert.png" data-accent="#D25A6E" data-glass="#3D0F1A" aria-pressed="false">Dessert</button></li>
+                <li><button type="button" data-mc-pick data-key="sparkling" data-label="mc/labels/sparkling.png" data-accent="#EFE3C8" data-glass="#121A12" aria-pressed="true">Sparkling</button></li>
+                <li><button type="button" data-mc-pick data-key="chardonnay" data-label="mc/labels/chardonnay.png" data-accent="#E3C98E" data-glass="#1C150B" aria-pressed="false">Chardonnay</button></li>
+                <li><button type="button" data-mc-pick data-key="rose" data-label="mc/labels/rose.png" data-accent="#E3A9A0" data-glass="#1F0E10" aria-pressed="false">Rosé</button></li>
+                <li><button type="button" data-mc-pick data-key="moscato" data-label="mc/labels/moscato.png" data-accent="#F0C48A" data-glass="#1D1409" aria-pressed="false">Moscato</button></li>
+                <li><button type="button" data-mc-pick data-key="dessert" data-label="mc/labels/dessert.png" data-accent="#D25A6E" data-glass="#1B070C" aria-pressed="false">Dessert</button></li>
               </ul>
             </div>
             <div class="mc-arch mc-arch--collection" data-mc-anchor="collection" aria-hidden="true">
@@ -71,26 +72,121 @@
               <span class="mc-wipe" data-mc-wipe style="--accent: #E3A9A0"></span>
               <span class="mc-wipe" data-mc-wipe style="--accent: #F0C48A"></span>
               <span class="mc-wipe" data-mc-wipe style="--accent: #D25A6E"></span>
-              <img class="mc-fallback" data-mc-fallback src="/mc/labels/sparkling.png" alt="" width="344" height="1040" />
+              <img class="mc-fallback" data-mc-fallback src="mc/labels/sparkling.png" alt="" width="344" height="1040" />
             </div>
           </div>
         </section>
 
         <section class="mc-reserve" id="first-pour" aria-labelledby="mc-reserve-title">
-          <h2 id="mc-reserve-title">The first pour is worth the wait.</h2>
-          <p>Leave your email and we will write the day the first bottles are ready.</p>
-          <form class="mc-reserve__form" data-mc-reserve novalidate>
-            <label for="mc-email">Email</label>
-            <div class="mc-reserve__row">
-              <input id="mc-email" type="email" name="email" autocomplete="email" required />
-              <button class="mc-button" type="submit">Save my place</button>
+          <div class="mc-reserve__intro">
+            <h2 id="mc-reserve-title">The first pour is worth the wait.</h2>
+            <p>Save your place and we will write the day the first bottles are ready.</p>
+            <img class="mc-reserve__art" src="mc/her-vineyard.webp" alt="" width="900" height="900" loading="lazy" />
+          </div>
+
+          <div class="mc-flow" data-mc-signup>
+            <!-- Guest path: three short steps -->
+            <form class="mc-step" data-step="email" novalidate>
+              <p class="mc-step__count">Step 1 of 3</p>
+              <h3 tabindex="-1">Your place</h3>
+              <label for="su-email">Email</label>
+              <input id="su-email" name="email" type="email" autocomplete="email" required aria-describedby="su-email-err" />
+              <p class="mc-err" id="su-email-err"></p>
+              <label class="mc-check">
+                <input id="su-age" name="age" type="checkbox" required aria-describedby="su-age-err" />
+                <span>I am 21 or older.</span>
+              </label>
+              <p class="mc-err" id="su-age-err"></p>
+              <div class="mc-step__actions">
+                <button class="mc-button" type="submit">Continue</button>
+              </div>
+            </form>
+
+            <form class="mc-step" data-step="wines" novalidate hidden>
+              <p class="mc-step__count">Step 2 of 3</p>
+              <h3 tabindex="-1">Your pour</h3>
+              <fieldset>
+                <legend>Which wines are you waiting for? Choose any.</legend>
+                <div class="mc-chips">
+                  <label><input id="su-w-sparkling" type="checkbox" name="wines" value="sparkling" /><span>Brut Sparkling</span></label>
+                  <label><input id="su-w-chardonnay" type="checkbox" name="wines" value="chardonnay" /><span>Chardonnay</span></label>
+                  <label><input id="su-w-rose" type="checkbox" name="wines" value="rose" /><span>Rosé</span></label>
+                  <label><input id="su-w-moscato" type="checkbox" name="wines" value="moscato" /><span>Moscato</span></label>
+                  <label><input id="su-w-dessert" type="checkbox" name="wines" value="dessert" /><span>Dessert Wine</span></label>
+                  <label><input id="su-w-mansfield" type="checkbox" name="wines" value="mansfield" /><span>Mansfield Cellars reds</span></label>
+                </div>
+              </fieldset>
+              <div class="mc-step__actions">
+                <button class="mc-link" type="button" data-back>Back</button>
+                <button class="mc-button" type="submit">Continue</button>
+              </div>
+            </form>
+
+            <form class="mc-step" data-step="about" novalidate hidden>
+              <p class="mc-step__count">Step 3 of 3</p>
+              <h3 tabindex="-1">A little about you</h3>
+              <label for="su-name">First name <span class="mc-opt">(optional)</span></label>
+              <input id="su-name" name="name" type="text" autocomplete="given-name" />
+              <fieldset>
+                <legend>What else should we save you a seat for?</legend>
+                <label class="mc-check"><input id="su-i-members" type="checkbox" name="interests" value="founding-membership" /><span>Founding membership</span></label>
+                <label class="mc-check"><input id="su-i-journey" type="checkbox" name="interests" value="south-africa-2027" /><span>The South Africa wine journey, December 2027</span></label>
+                <label class="mc-check"><input id="su-i-events" type="checkbox" name="interests" value="tastings" /><span>Tastings and events</span></label>
+              </fieldset>
+              <label class="mc-check">
+                <input id="su-consent" name="consent" type="checkbox" required aria-describedby="su-consent-err" />
+                <span>Send me letters from Mahogany Chappelle. I can unsubscribe at any time.</span>
+              </label>
+              <p class="mc-err" id="su-consent-err"></p>
+              <div class="mc-step__actions">
+                <button class="mc-link" type="button" data-back>Back</button>
+                <button class="mc-button" type="submit">Save my place</button>
+              </div>
+            </form>
+
+            <div class="mc-step mc-done" data-step="done" hidden>
+              <h3 tabindex="-1" data-done-title>Your place is saved.</h3>
+              <p data-done-line>We will write the day the first bottles are ready.</p>
+              <p class="mc-note">Concept prototype: nothing was sent.</p>
+              <button class="mc-link" type="button" data-restart>Start again</button>
             </div>
-            <p class="mc-reserve__note" data-mc-reserve-note role="status"></p>
-          </form>
+
+            <!-- Partner path: one step -->
+            <form class="mc-step" data-step="partner" novalidate hidden>
+              <h3 tabindex="-1">Grow with us</h3>
+              <p class="mc-step__lead">For wineries, suppliers, venues and collaborators.</p>
+              <label for="pa-type">You are a</label>
+              <select id="pa-type" name="type" required aria-describedby="pa-type-err">
+                <option value="">Choose one</option>
+                <option value="winery">Winery or winemaker</option>
+                <option value="supplier">Supplier (glass, labels, packaging)</option>
+                <option value="venue">Venue, restaurant or retailer</option>
+                <option value="collaborator">Creative or brand collaborator</option>
+              </select>
+              <p class="mc-err" id="pa-type-err"></p>
+              <label for="pa-company">Company</label>
+              <input id="pa-company" name="company" type="text" autocomplete="organization" required aria-describedby="pa-company-err" />
+              <p class="mc-err" id="pa-company-err"></p>
+              <label for="pa-name">Your name</label>
+              <input id="pa-name" name="name" type="text" autocomplete="name" required aria-describedby="pa-name-err" />
+              <p class="mc-err" id="pa-name-err"></p>
+              <label for="pa-email">Email</label>
+              <input id="pa-email" name="email" type="email" autocomplete="email" required aria-describedby="pa-email-err" />
+              <p class="mc-err" id="pa-email-err"></p>
+              <label for="pa-msg">How would you like to work together? <span class="mc-opt">(optional)</span></label>
+              <textarea id="pa-msg" name="message" rows="3"></textarea>
+              <div class="mc-step__actions">
+                <button class="mc-link" type="button" data-guest>Back to the first pour</button>
+                <button class="mc-button" type="submit">Send introduction</button>
+              </div>
+            </form>
+
+            <p class="mc-flow__switch" data-switch>Are you a winery, supplier or venue? <button class="mc-link" type="button" data-partner>Partner with us</button></p>
+          </div>
         </section>
       </main>
 
-      <p class="mc-concept">Concept prototype. Bottle shape and glass are placeholders.</p>
+      <p class="mc-concept">Concept prototype. Labels and bottle are not final packaging.</p>
     </div>
   </body>
 </html>
