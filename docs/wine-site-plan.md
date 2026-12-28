@@ -309,3 +309,7 @@ Section "The first pour is worth the wait." beside the Her Vineyard illustration
 - Logo deck reviewed: the Crest is recommended; the horizontal lockup (recoloured gold for the dark header) is now in the site header: `public/mc/logo-horizontal-gold.svg`.
 - Prompts for the remaining generated assets: `docs/asset-prompts.md`.
 - Demo hosted as a claude.ai artifact (private to the owner until shared).
+
+## 19. One bottle, one label (decided 2026-12-28)
+
+The client has no signature wines yet, so every wine uses the same bottle and the same label design. Our concept label is drawn in code (`src/bottle/label.js`): black ground, double gold frame, the crest, a short rule in the wine's accent colour, the wine's name in tracked capitals and "FIRST RELEASE". Wines differ only in name, accent colour and the faint tint of the glass. A wine added in WordPress gets its label automatically from its name and accent fields, with no artwork file. The per-wine PNG labels were removed.

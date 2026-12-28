@@ -14,20 +14,21 @@ import {
   Vector2,
   Color,
   PMREMGenerator,
-  TextureLoader,
+  CanvasTexture,
   SRGBColorSpace,
   NeutralToneMapping,
   DirectionalLight,
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { LABEL_W as LABEL_PX_W, LABEL_H as LABEL_PX_H } from "./label.js";
 
 // Proportions measured from the client's Bordeaux reference photo
 // (body width / height = 0.2385). Body radius is 0.5 model units.
 export const BOTTLE_HEIGHT = 4.193; // model units
 const BODY_R = 0.5;
-const LABEL_H = 1.45;
-const LABEL_ASPECT = 344 / 1040; // supplied label art
-const LABEL_CENTER = 1.35;
+const LABEL_H = 1.35;
+const LABEL_ASPECT = LABEL_PX_W / LABEL_PX_H; // label.js canvas
+const LABEL_CENTER = 1.45;
 
 // Glass, [radius, y] from the base up.
 const PROFILE = [
@@ -44,7 +45,7 @@ const CAPSULE = [
   [0.176, 4.168], [0.14, 4.185], [0, 4.193],
 ];
 
-export async function createBottleScene(canvas, varietals) {
+export async function createBottleScene(canvas, varietals, labels) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = NeutralToneMapping;
@@ -65,17 +66,15 @@ export async function createBottleScene(canvas, varietals) {
   const camera = new OrthographicCamera(-1, 1, 1, -1, -5000, 5000);
   camera.position.z = 1000;
 
-  const loader = new TextureLoader();
+  // labels: { key: <canvas> } drawn by label.js.
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
   const textures = {};
-  await Promise.all(
-    varietals.map(async (v) => {
-      const t = await loader.loadAsync(v.label);
-      t.colorSpace = SRGBColorSpace;
-      t.anisotropy = maxAniso;
-      textures[v.key] = t;
-    }),
-  );
+  for (const v of varietals) {
+    const t = new CanvasTexture(labels[v.key]);
+    t.colorSpace = SRGBColorSpace;
+    t.anisotropy = maxAniso;
+    textures[v.key] = t;
+  }
   const glassColors = Object.fromEntries(varietals.map((v) => [v.key, new Color(v.glass)]));
 
   const glass = new MeshPhysicalMaterial({

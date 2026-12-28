@@ -2,6 +2,7 @@
 // mount(el) enhances it. All wine text stays in the DOM.
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { makeLabels } from "./label.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -31,6 +32,8 @@ export function mount(el, options = {}) {
   const wines = [...el.querySelectorAll("[data-mc-wine]")];
   const wipes = [...el.querySelectorAll("[data-mc-wipe]")];
   const fallback = el.querySelector("[data-mc-fallback]");
+  const heroFallback = heroAnchor.querySelector(".mc-fallback");
+  let labelUrls = null; // data: URLs of the drawn labels, for the no-WebGL view
   const varietals = picks.map((b) => ({ ...b.dataset }));
   const heroKey = heroAnchor.dataset.key;
   const last = varietals.length - 1;
@@ -47,7 +50,7 @@ export function mount(el, options = {}) {
     if (i === active) return;
     active = i;
     picks.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
-    fallback.src = varietals[i].label;
+    if (labelUrls) fallback.src = labelUrls[varietals[i].key];
   }
 
   // Instant state, used by reduced motion.
@@ -194,16 +197,23 @@ export function mount(el, options = {}) {
     lastSig = "";
   });
 
-  function fail(err) {
+  const labelsReady = makeLabels(varietals, el.dataset.mcCrest);
+
+  // No WebGL: show the drawn labels flat in the arches instead.
+  async function fail(err) {
     if (err) console.error(err);
     canvas.remove();
     el.classList.add("mc-no-webgl");
+    const labels = await labelsReady;
+    labelUrls = Object.fromEntries(Object.entries(labels).map(([k, c]) => [k, c.toDataURL("image/png")]));
+    heroFallback.src = labelUrls[heroKey];
+    fallback.src = labelUrls[varietals[active].key];
   }
 
   async function load() {
     try {
-      const { createBottleScene } = await import("./scene.js");
-      const s = await createBottleScene(canvas, varietals);
+      const [{ createBottleScene }, labels] = [await import("./scene.js"), await labelsReady];
+      const s = await createBottleScene(canvas, varietals, labels);
       if (disposed) return s.dispose();
       scene3d = s;
       scene3d.resize(canvas.clientWidth, canvas.clientHeight);
