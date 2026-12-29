@@ -67,63 +67,81 @@ const CELLAR = "#1B1713";
 const OAK = "#5C3D24";
 const BRASS = "#9C7A42";
 
-function drawMansfield(wine) {
+// Arched capitals, as on the Mansfield logo: each letter set along a circle.
+function arcText(ctx, text, cx, topY, radius, size, track) {
+  const widths = [...text].map((ch) => ctx.measureText(ch).width + size * track);
+  const total = widths.reduce((a, b) => a + b, 0) - size * track;
+  let angle = -total / radius / 2;
+  const cy = topY + radius;
+  ctx.save();
+  ctx.textAlign = "center";
+  [...text].forEach((ch, i) => {
+    const w = widths[i] - (i === text.length - 1 ? size * track : 0);
+    const mid = angle + (ctx.measureText(ch).width / 2) / radius;
+    ctx.save();
+    ctx.translate(cx + Math.sin(mid) * radius, cy - Math.cos(mid) * radius);
+    ctx.rotate(mid);
+    ctx.fillText(ch, 0, 0);
+    ctx.restore();
+    angle += widths[i] / radius;
+  });
+  ctx.restore();
+}
+
+// The client's Mansfield Cellars label: arched wordmark, CELLARS between
+// rules, the porch woodcut, "Rooted in Legacy", the wine's name.
+function drawMansfield(wine, art) {
   const c = document.createElement("canvas");
   c.width = LABEL_W;
   c.height = LABEL_H;
   const ctx = c.getContext("2d");
   const cx = LABEL_W / 2;
-  ctx.fillStyle = PARCHMENT;
-  ctx.fillRect(0, 0, LABEL_W, LABEL_H);
-  // Aged edges.
-  const age = ctx.createRadialGradient(cx, LABEL_H / 2, LABEL_W * 0.3, cx, LABEL_H / 2, LABEL_H * 0.75);
-  age.addColorStop(0, "rgba(92,61,36,0)");
-  age.addColorStop(1, "rgba(92,61,36,0.28)");
-  ctx.fillStyle = age;
+  const bg = ctx.createRadialGradient(cx, LABEL_H * 0.45, 80, cx, LABEL_H / 2, LABEL_H * 0.8);
+  bg.addColorStop(0, "#F3EAD6");
+  bg.addColorStop(1, "#E4D5B4");
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 0, LABEL_W, LABEL_H);
 
-  ctx.strokeStyle = OAK;
-  ctx.lineWidth = 5;
-  ctx.strokeRect(40, 40, LABEL_W - 80, LABEL_H - 80);
-  ctx.strokeStyle = BRASS;
+  ctx.strokeStyle = CELLAR;
+  ctx.lineWidth = 9;
+  ctx.strokeRect(34, 34, LABEL_W - 68, LABEL_H - 68);
   ctx.lineWidth = 2;
-  ctx.strokeRect(60, 60, LABEL_W - 120, LABEL_H - 120);
+  ctx.strokeRect(56, 56, LABEL_W - 112, LABEL_H - 112);
+
+  ctx.fillStyle = CELLAR;
+  ctx.font = '700 112px "Cinzel", serif';
+  arcText(ctx, "MANSFIELD", cx, 205, 760, 112, 0.02);
 
   ctx.textAlign = "center";
-  ctx.fillStyle = OAK;
-  ctx.font = '700 32px "Cinzel", serif';
-  tracked(ctx, "A MAHOGANY CHAPPELLE HOUSE", cx, 190, 32, 0.16);
-
+  ctx.font = '500 52px "Cinzel", serif';
+  tracked(ctx, "CELLARS", cx, 320, 52, 0.34);
   ctx.fillStyle = BRASS;
-  ctx.fillRect(cx - 70, 240, 140, 3);
+  ctx.fillRect(cx - 360, 302, 170, 3);
+  ctx.fillRect(cx + 190, 302, 170, 3);
+
+  if (art) {
+    const w = 610;
+    const h = (art.height / art.width) * w;
+    ctx.drawImage(art, cx - w / 2 + 12, 365, w, h);
+  }
 
   ctx.fillStyle = CELLAR;
-  ctx.font = '700 150px "Cinzel", serif';
-  tracked(ctx, "MANSFIELD", cx, 510, 150, 0.02);
-  ctx.fillStyle = OAK;
-  ctx.font = '700 72px "Cinzel", serif';
-  tracked(ctx, "CELLARS", cx, 615, 72, 0.4);
-
-  // Ornament: brass rules either side of a small diamond.
+  ctx.fillRect(cx - 190, 1068, 380, 2);
+  ctx.font = 'italic 400 62px "IM Fell English", serif';
+  ctx.fillText("Rooted in Legacy", cx, 1140);
   ctx.fillStyle = BRASS;
-  ctx.fillRect(cx - 230, 694, 190, 2);
-  ctx.fillRect(cx + 40, 694, 190, 2);
-  ctx.save();
-  ctx.translate(cx, 695);
-  ctx.rotate(Math.PI / 4);
-  ctx.fillRect(-10, -10, 20, 20);
-  ctx.restore();
+  [-22, 0, 22].forEach((dx) => {
+    ctx.beginPath();
+    ctx.arc(cx + dx, 1172, dx ? 5 : 6, 0, Math.PI * 2);
+    ctx.fill();
+  });
 
   ctx.fillStyle = OAK;
-  ctx.font = 'italic 400 150px "IM Fell English", serif';
-  ctx.fillText(wine.name, cx, 890);
+  ctx.font = 'italic 400 104px "IM Fell English", serif';
+  ctx.fillText(wine.name, cx, 1268);
   ctx.fillStyle = CELLAR;
-  ctx.font = 'italic 400 50px "IM Fell English", serif';
-  ctx.fillText("Robust reds, made to be opened slowly", cx, 970);
-
-  ctx.fillStyle = OAK;
-  ctx.font = '700 28px "Cinzel", serif';
-  tracked(ctx, "FIRST RELEASE", cx, 1290, 28, 0.32);
+  ctx.font = '500 26px "Cinzel", serif';
+  tracked(ctx, "750 ML  ·  FIRST RELEASE", cx, 1322, 26, 0.24);
   return c;
 }
 
@@ -132,11 +150,20 @@ export async function makeLabels(wines, crestUrl) {
     document.fonts.load('500 86px "Cormorant Garamond"'),
     document.fonts.load('500 26px "Jost"'),
   ];
-  if (wines.some((w) => w.style === "mansfield")) {
-    fonts.push(document.fonts.load('700 150px "Cinzel"'), document.fonts.load('italic 400 120px "IM Fell English"'));
+  const mans = wines.find((w) => w.style === "mansfield");
+  if (mans) {
+    fonts.push(
+      document.fonts.load('700 112px "Cinzel"'),
+      document.fonts.load('500 52px "Cinzel"'),
+      document.fonts.load('italic 400 104px "IM Fell English"'),
+    );
   }
-  const [crest] = await Promise.all([loadImage(crestUrl), ...fonts]);
+  const [crest, art] = await Promise.all([
+    loadImage(crestUrl),
+    mans?.art ? loadImage(mans.art).catch(() => null) : null,
+    ...fonts,
+  ]);
   return Object.fromEntries(
-    wines.map((w) => [w.key, w.style === "mansfield" ? drawMansfield(w) : draw(w, crest)]),
+    wines.map((w) => [w.key, w.style === "mansfield" ? drawMansfield(w, art) : draw(w, crest)]),
   );
 }

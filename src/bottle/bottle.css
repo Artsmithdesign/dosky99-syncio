@@ -1561,3 +1561,242 @@ h3 {
     gap: 2.25rem;
   }
 }
+
+/* ---------- Round 3: depth behind the flat sections ---------- */
+.mc-members,
+.mc-story,
+.mc-footer {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Membership: a bordeaux glow and a faint crest watermark. */
+.mc-members {
+  max-width: none;
+  padding-inline: max(clamp(1.25rem, 4vw, 3rem), calc(50% - 34rem));
+  overflow: clip;
+  background:
+    radial-gradient(60% 70% at 88% 18%, rgb(122 31 51 / 0.32), transparent 70%),
+    radial-gradient(45% 55% at 8% 100%, rgb(107 42 31 / 0.22), transparent 70%);
+  border-top: 1px solid var(--rule);
+}
+
+.mc-watermark {
+  position: absolute;
+  z-index: -1;
+  top: 8%;
+  right: max(-6rem, calc(50% - 46rem));
+  width: clamp(18rem, 32vw, 30rem);
+  height: auto;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+/* Story: a gold arch outline and glow behind the illustration, grapes at
+   the edge, echoing the portal of the hero. */
+.mc-story {
+  max-width: none;
+  padding-inline: max(clamp(1.25rem, 4vw, 3rem), calc(50% - 34rem));
+  overflow: clip;
+}
+
+.mc-halo {
+  position: absolute;
+  z-index: -1;
+  top: 14%;
+  bottom: 14%;
+  left: max(1rem, calc(50% - 33rem));
+  aspect-ratio: 1 / 1.45;
+  border: 1px solid var(--rule);
+  border-radius: 999px 999px 0 0;
+  background: radial-gradient(70% 60% at 50% 70%, rgb(122 31 51 / 0.38), rgb(122 31 51 / 0.08) 60%, transparent 80%);
+  pointer-events: none;
+}
+
+.mc-halo::after {
+  content: "";
+  position: absolute;
+  inset: 1.25rem;
+  border: 1px solid rgb(198 161 91 / 0.18);
+  border-radius: inherit;
+}
+
+.mc-prop--story {
+  right: max(-3rem, calc(50% - 46rem));
+  bottom: 4%;
+  width: clamp(9rem, 14vw, 13rem);
+  opacity: 0.4;
+}
+
+.mc-footer {
+  max-width: none;
+  padding-inline: max(clamp(1.25rem, 4vw, 3rem), calc(50% - 34rem));
+  background: radial-gradient(50% 80% at 50% 0%, rgb(122 31 51 / 0.2), transparent 70%);
+}
+
+/* ---------- Round 3: side-by-side alignment ---------- */
+/* Membership benefits share rows: numerals, headings and text line up. */
+.mc-members__list li {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-content: start;
+}
+
+.mc-members__list h3 {
+  align-self: end;
+}
+
+/* Journeys: headings, text and actions on shared rows, actions on one line. */
+.mc-journeys__cols > div {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+.mc-journeys__cols .mc-button {
+  justify-self: start;
+  align-self: end;
+}
+
+.mc-button--ghost {
+  background: transparent;
+  color: var(--gilt);
+}
+
+.mc-button--ghost:hover {
+  background: rgb(198 161 91 / 0.12);
+  color: var(--ink);
+}
+
+/* Footer: the crest's top edge on the column headings' cap line. */
+.mc-footer {
+  align-items: start;
+}
+
+.mc-footer__brand img {
+  margin-top: -0.65rem;
+}
+
+@media (max-width: 720px) {
+  .mc-halo {
+    top: 4rem;
+    bottom: auto;
+    left: 50%;
+    width: min(76vw, 20rem);
+    margin-left: calc(min(76vw, 20rem) / -2);
+  }
+
+  .mc-members__list li,
+  .mc-journeys__cols > div {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+
+  .mc-watermark {
+    top: 2rem;
+    right: -5rem;
+    width: 16rem;
+  }
+}
+
+/* ---------- Mansfield: the client's logo ---------- */
+.mc-mansfield__title img {
+  display: block;
+  width: min(100%, 32rem);
+  height: auto;
+  margin-left: -0.5rem;
+}
+
+.mc-seal-stamp {
+  position: absolute;
+  z-index: 2;
+  right: -2.75rem;
+  bottom: -2.25rem;
+  width: clamp(6.5rem, 9vw, 8.5rem);
+  height: auto;
+  transform: rotate(-10deg);
+  filter: drop-shadow(0 8px 14px rgb(27 23 19 / 0.28));
+}
+
+.mc-prop--story {
+  right: max(-5rem, calc(50% - 50rem));
+  bottom: -2%;
+}
+
+.mc-watermark {
+  top: 2%;
+  opacity: 0.05;
+}
+
+@media (max-width: 720px) {
+  .mc-mansfield__title img {
+    width: min(100%, 22rem);
+    margin-inline: auto;
+  }
+
+  .mc-seal-stamp {
+    right: -1.75rem;
+    bottom: -1.5rem;
+    width: 5.5rem;
+  }
+}
+
+/* ---------- Journeys: dusk over the Cape, ready for a photo ---------- */
+/* Set --journey-photo: url(...) on .mc-journeys to lay a photograph
+   under the same dusk wash. */
+.mc-journeys {
+  position: relative;
+  isolation: isolate;
+  max-width: none;
+  padding-inline: max(clamp(1.25rem, 4vw, 3rem), calc(50% - 34rem));
+  padding-bottom: clamp(9rem, 22vh, 14rem);
+  overflow: clip;
+  background:
+    linear-gradient(rgb(18 13 14 / 0.94), rgb(18 13 14 / 0.55) 55%, rgb(18 13 14 / 0.88)),
+    radial-gradient(70% 45% at 50% 100%, rgb(214 140 72 / 0.38), rgb(122 31 51 / 0.22) 55%, transparent 80%),
+    var(--journey-photo, none) 50% 60% / cover,
+    var(--velvet);
+}
+
+.mc-ridge {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  width: 100%;
+  height: clamp(9rem, 26vh, 16rem);
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.mc-ridge__far {
+  stroke: rgb(198 161 91 / 0.22);
+  stroke-width: 1;
+}
+
+.mc-ridge__near {
+  fill: rgb(18 13 14 / 0.6);
+  stroke: rgb(198 161 91 / 0.55);
+  stroke-width: 1.25;
+}
+
+.mc-ridge__rows {
+  stroke: rgb(198 161 91 / 0.28);
+  stroke-width: 1;
+}
+
+.mc-journeys {
+  padding-bottom: clamp(13rem, 30vh, 19rem);
+}
+
+.mc-ridge {
+  height: clamp(8rem, 20vh, 13rem);
+}
+
+.mc-ridge path {
+  vector-effect: non-scaling-stroke;
+}
