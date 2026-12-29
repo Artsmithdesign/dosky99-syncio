@@ -1,6 +1,5 @@
-// Generic still-wine bottle rendered with an orthographic camera where
+// Still-wine bottle rendered with an orthographic camera where
 // 1 world unit = 1 CSS pixel, so the bottle can be placed over DOM anchors.
-// Shape is a placeholder until the client's bottle references arrive.
 import {
   WebGLRenderer,
   Scene,
@@ -18,6 +17,8 @@ import {
   SRGBColorSpace,
   NeutralToneMapping,
   DirectionalLight,
+  MeshBasicMaterial,
+  AdditiveBlending,
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { LABEL_W as LABEL_PX_W, LABEL_H as LABEL_PX_H } from "./label.js";
@@ -45,9 +46,25 @@ const CAPSULE = [
   [0.176, 4.168], [0.14, 4.185], [0, 4.193],
 ];
 
-export async function createBottleScene(canvas, varietals, labels) {
+// A soft diagonal band of light, swept across the label as a glint.
+function glintTexture() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const ctx = c.getContext("2d");
+  const g = ctx.createLinearGradient(0, 0, 256, 100);
+  g.addColorStop(0.38, "rgba(255,236,190,0)");
+  g.addColorStop(0.5, "rgba(255,236,190,0.9)");
+  g.addColorStop(0.62, "rgba(255,236,190,0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 256, 256);
+  const t = new CanvasTexture(c);
+  t.colorSpace = SRGBColorSpace;
+  return t;
+}
+
+export async function createBottleScene(canvas, varietals, labels, { pixelRatio = 2 } = {}) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(pixelRatio);
   renderer.toneMapping = NeutralToneMapping;
   renderer.setClearColor(0x000000, 0);
 
@@ -103,7 +120,21 @@ export async function createBottleScene(canvas, varietals, labels) {
     new LatheGeometry(CAPSULE.map(([r, y]) => new Vector2(r, y - half)), 96),
     foil,
   );
-  bottle.add(label, capsule);
+  // Glint: an additive band laid just over the label, hidden at rest.
+  const glintMat = new MeshBasicMaterial({
+    map: glintTexture(),
+    transparent: true,
+    blending: AdditiveBlending,
+    depthWrite: false,
+    opacity: 0.7,
+  });
+  const glint = new Mesh(
+    new CylinderGeometry(BODY_R + 0.007, BODY_R + 0.007, LABEL_H, 64, 1, true, -theta / 2, theta),
+    glintMat,
+  );
+  glint.position.y = label.position.y;
+  glint.visible = false;
+  bottle.add(label, capsule, glint);
   scene.add(bottle);
 
   let width = 1;
@@ -116,9 +147,18 @@ export async function createBottleScene(canvas, varietals, labels) {
     camera.updateProjectionMatrix();
   }
 
+  function setPixelRatio(r) {
+    renderer.setPixelRatio(r);
+    resize(width, height);
+  }
+
   // pose: { x, y, h } in CSS px (centre and height), rotation in radians,
-  // from/to varietal keys and mix 0..1 between them.
-  function render({ x, y, h, rotation, from, to, mix }) {
+  // from/to varietal keys and mix 0..1 between them. light: key light x
+  // (the idle sweep); glint: 0..1 progress of the label glint, 0 = off.
+  function render({ x, y, h, rotation, from, to, mix, light = -2, glint: g = 0 }) {
+    key.position.x = light;
+    glint.visible = g > 0 && g < 1;
+    glintMat.map.offset.x = 1 - g * 2;
     bottle.scale.setScalar(h / BOTTLE_HEIGHT);
     bottle.position.set(x - width / 2, height / 2 - y, 0);
     bottle.rotation.y = rotation;
@@ -133,11 +173,12 @@ export async function createBottleScene(canvas, varietals, labels) {
 
   function dispose() {
     scene.traverse((o) => o.geometry && o.geometry.dispose());
-    [glass, paper, foil].forEach((m) => m.dispose());
+    glintMat.map.dispose();
+    [glass, paper, foil, glintMat].forEach((m) => m.dispose());
     Object.values(textures).forEach((t) => t.dispose());
     scene.environment.dispose();
     renderer.dispose();
   }
 
-  return { resize, render, dispose };
+  return { resize, render, setPixelRatio, dispose };
 }

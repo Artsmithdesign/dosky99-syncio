@@ -3,6 +3,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { makeLabels } from "./label.js";
+import { playIntro } from "./intro.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -39,12 +40,14 @@ export function mount(el, options = {}) {
   const last = varietals.length - 1;
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const state = { rise: reduce ? 0 : 1, travel: 0, spin: 0 };
+  const state = { rise: reduce ? 0 : 1, travel: 0, spin: 0, glint: 0 };
+  let glinted = 0; // wine whose label last glinted
   let active = 0;
   let tl = null;
   let scene3d = null;
   let disposed = false;
   let lastSig = "";
+  let lastStill = "";
 
   function setActive(i) {
     if (i === active) return;
@@ -103,7 +106,15 @@ export function mount(el, options = {}) {
       tl = gsap.timeline({
         // The scrubbed timeline keeps rendering after scrolling stops,
         // so the active wine is read here, not in the trigger's onUpdate.
-        onUpdate: () => setActive(Math.round(state.spin)),
+        onUpdate: () => {
+          const i = Math.round(state.spin);
+          setActive(i);
+          // Glint once the new label has turned to face the viewer.
+          if (i !== glinted && Math.abs(state.spin - i) < 0.03) {
+            glinted = i;
+            gsap.fromTo(state, { glint: 0.001 }, { glint: 1, duration: 0.9, ease: "power1.inOut" });
+          }
+        },
         scrollTrigger: {
           trigger: collection,
           pin: true,
@@ -143,6 +154,18 @@ export function mount(el, options = {}) {
   el.addEventListener("click", onPick);
 
 
+  // Idle life: a slow sway of about 6 degrees, and every 8 s the key light
+  // sweeps across the glass and back. Off with reduced motion. Renders
+  // stop on their own when the bottle is off screen or the tab is hidden.
+  function idle() {
+    if (reduce) return { sway: 0, light: -2 };
+    const time = gsap.ticker.time;
+    const sway = Math.sin((time * TAU) / 7) * 0.1;
+    const p = (time % 8) / 8;
+    const light = p < 0.35 ? -2 + 6 * Math.sin((Math.PI * p) / 0.35) ** 2 : -2;
+    return { sway, light };
+  }
+
   // Bottle pose from the two anchors and the scroll state.
   function pose() {
     const fit = (r) => ({ x: r.left + r.width / 2, bottom: r.bottom - r.height * 0.06, h: r.height * 0.84 });
@@ -153,15 +176,21 @@ export function mount(el, options = {}) {
     const h = mixNum(A.h, B.h, k);
     const x = mixNum(A.x, B.x, k);
     const y = mixNum(A.bottom, B.bottom, k) - h / 2 + state.rise * h * 0.18;
+    const { sway, light } = idle();
+    const glint = state.glint;
     if (t < 1) {
-      return { x, y, h, rotation: t * TAU, from: heroKey, to: varietals[0].key, mix: smooth(0.35, 0.65, t) };
+      return {
+        x, y, h, light, glint,
+        rotation: t * TAU + sway,
+        from: heroKey, to: varietals[0].key, mix: smooth(0.35, 0.65, t),
+      };
     }
     const s = state.spin;
     const i = Math.min(Math.floor(s), last);
     const j = Math.min(i + 1, last);
     return {
-      x, y, h,
-      rotation: TAU + s * TAU,
+      x, y, h, light, glint,
+      rotation: TAU + s * TAU + sway,
       from: varietals[i].key,
       to: varietals[j].key,
       mix: smooth(0.35, 0.65, s - i),
@@ -172,7 +201,18 @@ export function mount(el, options = {}) {
   canvas.className = "mc-canvas";
   canvas.setAttribute("aria-hidden", "true");
 
-  const hud = options.showFps ? document.createElement("div") : null;
+  // Frame-rate readout: ?fps, or three taps on the concept tag (for phones,
+  // where the demo's address can't be edited).
+  let hud = null;
+  function showHud() {
+    if (hud) return;
+    hud = document.createElement("div");
+    hud.className = "mc-hud";
+    el.appendChild(hud);
+    window.__mcState = state;
+  }
+  el.addEventListener("mc-fps", showHud);
+  if (options.showFps) showHud();
   let frames = 0;
   let renders = 0;
   let since = performance.now();
@@ -183,9 +223,17 @@ export function mount(el, options = {}) {
     const visible = p.y + p.h / 2 > 0 && p.y - p.h / 2 < window.innerHeight;
     canvas.style.visibility = visible ? "visible" : "hidden";
     canvas.style.opacity = String(1 - state.rise);
+    if (visible) watch(); // times every frame while the bottle is on screen
     const sig = visible
-      ? [p.x.toFixed(1), p.y.toFixed(1), p.h.toFixed(1), p.rotation.toFixed(4), p.from, p.to, p.mix.toFixed(3)].join()
+      ? [p.x.toFixed(1), p.y.toFixed(1), p.h.toFixed(1), p.rotation.toFixed(4), p.from, p.to,
+         p.mix.toFixed(3), p.light.toFixed(2), p.glint.toFixed(3)].join()
       : "off";
+    // On phones, frames where only the idle sway moved are drawn at half
+    // rate (about 30 a second): the sway is slow, the battery matters.
+    const still = [p.x.toFixed(1), p.y.toFixed(1), p.h.toFixed(1), state.travel, state.spin, state.rise, state.glint].join();
+    const idleOnly = still === lastStill;
+    lastStill = still;
+    if (coarse && idleOnly && frames % 2) return;
     if (visible && sig !== lastSig) {
       scene3d.render(p);
       renders++;
@@ -194,10 +242,33 @@ export function mount(el, options = {}) {
     if (hud) {
       const now = performance.now();
       if (now - since >= 1000) {
-        hud.textContent = `${Math.round((frames * 1000) / (now - since))} fps, ${renders} renders/s`;
+        hud.textContent = `${Math.round((frames * 1000) / (now - since))} fps, ${renders} renders/s, ${pixelRatio}x`;
         frames = renders = 0;
         since = now;
       }
+    }
+  }
+
+  // Resolution: phones start at 1.5x (sharp, a third fewer pixels than 2x).
+  // If frames still run slow (median over 22 ms, under ~45 fps), step down.
+  const coarse = window.matchMedia("(pointer: coarse)").matches;
+  let pixelRatio = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
+  let lastFrame = 0;
+  let samples = [];
+  function watch() {
+    const now = performance.now();
+    const dt = now - lastFrame;
+    lastFrame = now;
+    if (dt > 100) return; // a pause, not a slow frame
+    samples.push(dt);
+    if (samples.length < 90) return;
+    samples.sort((a, b) => a - b);
+    const median = samples[45];
+    samples = [];
+    if (median > 22 && pixelRatio > 1) {
+      pixelRatio = Math.max(1, pixelRatio - 0.25);
+      scene3d.setPixelRatio(pixelRatio);
+      lastSig = "";
     }
   }
 
@@ -222,27 +293,27 @@ export function mount(el, options = {}) {
   async function load() {
     try {
       const [{ createBottleScene }, labels] = [await import("./scene.js"), await labelsReady];
-      const s = await createBottleScene(canvas, varietals, labels);
+      const s = await createBottleScene(canvas, varietals, labels, { pixelRatio });
       if (disposed) return s.dispose();
       scene3d = s;
       scene3d.resize(canvas.clientWidth, canvas.clientHeight);
       ro.observe(canvas);
       gsap.ticker.add(tick);
       if (state.rise > 0) {
-        // The one authored load moment: the bottle rises into the arch.
-        gsap.to(state, { rise: 0, duration: 1.8, ease: "expo.out" });
+        // The bottle rises into the arch, never before the outline has begun.
+        const wait = Math.max(0, 0.45 - (performance.now() - started) / 1000);
+        gsap.to(state, { rise: 0, duration: 1.8, ease: "expo.out", delay: wait });
       }
     } catch (err) {
       fail(err);
     }
   }
 
+  const started = performance.now();
+  const stopIntro = playIntro(el.querySelector(".mc-hero"));
+
   if (webglAvailable()) {
     el.appendChild(canvas);
-    if (hud) {
-      hud.className = "mc-hud";
-      el.appendChild(hud);
-    }
     // Load three.js after first paint so it never blocks the headline.
     requestAnimationFrame(() => setTimeout(load, 0));
   } else {
@@ -251,10 +322,12 @@ export function mount(el, options = {}) {
 
   return function unmount() {
     disposed = true;
+    stopIntro();
     mm.revert();
     gsap.ticker.remove(tick);
     ro.disconnect();
     el.removeEventListener("click", onPick);
+    el.removeEventListener("mc-fps", showHud);
     scene3d?.dispose();
     canvas.remove();
     hud?.remove();

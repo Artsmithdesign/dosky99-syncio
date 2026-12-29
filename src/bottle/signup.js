@@ -41,6 +41,8 @@ export function mountSignup(root, { onSubmit } = {}) {
     [...root.querySelectorAll("[data-step]")].map((el) => [el.dataset.step, el]),
   );
   const switchLine = root.querySelector("[data-switch]");
+  const progress = root.querySelector("[data-progress]");
+  const AT = { email: 1, wines: 2, about: 3, done: 3 };
   const blank = () => ({
     path: "guest",
     step: "email",
@@ -52,6 +54,9 @@ export function mountSignup(root, { onSubmit } = {}) {
     state.step = step;
     for (const [name, el] of Object.entries(steps)) el.hidden = name !== step;
     switchLine.hidden = step !== "email" && step !== "wines" && step !== "about";
+    // Gold progress line: one segment per guest step, full when done.
+    progress.hidden = !AT[step];
+    progress.dataset.at = AT[step] || 0;
     if (focus) steps[step].querySelector("h3")?.focus();
   }
 

@@ -10,6 +10,14 @@ import { mountSignup } from "./signup.js";
 const root = document.querySelector("[data-mc-motion]");
 if (root) {
   mount(root, { showFps: new URLSearchParams(location.search).has("fps") });
+
+  // Three quick taps on the concept tag show the frame-rate readout.
+  let taps = [];
+  root.querySelector(".mc-concept")?.addEventListener("click", () => {
+    const now = Date.now();
+    taps = [...taps.filter((t) => now - t < 1200), now];
+    if (taps.length >= 3) root.dispatchEvent(new Event("mc-fps"));
+  });
 }
 
 const signup = document.querySelector("[data-mc-signup]");

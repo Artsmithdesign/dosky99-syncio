@@ -320,3 +320,49 @@ The client has no signature wines yet, so every wine uses the same bottle and th
 - Tasting room, wide (`src/bottle/img/room-wide.webp`): full-width, kept dim behind the sign-up.
 - Grape line art (`public/mc/grapes.webp`, gold on transparent): two props, lower left of the hero and upper right of the sign-up. They drift slower than the page while scrolling (none with reduced motion).
 - Still wanted from the same set: a single vine leaf, a tendril and the smoke wisps (prompts in `docs/asset-prompts.md`), so the props aren't all the same cluster.
+
+## 21. Motion round 2 (approved 2026-12-29)
+
+Built:
+- **Idle life:** about 6 degrees of slow sway, and a key-light sweep across the glass every 8 s. Off with reduced motion; no drawing when the bottle is off screen or the tab is hidden. On touch devices, idle-only frames are drawn at half rate (about 30 a second).
+- **Opening, once per tab session:**
+  - the arch's gold outline draws itself (1.1 s);
+  - the room brightens with two candle-like dips;
+  - the headline rises;
+  - the eyebrow, line and button follow, all in by about 1.4 s.
+
+  Any scroll, key or tap finishes it at once. A 4 s CSS safety net keeps content from staying hidden if the script fails.
+- **Label glint:** a soft diagonal sweep across the label once each new wine has turned to face the viewer (0.9 s).
+- **Sign-up:**
+  - a three-part gold progress line across the guest steps (hidden on the partner form);
+  - a bordeaux wax seal with the crest monogram that drops in and settles on "Your place is saved".
+- **Resolution:**
+  - touch devices start at 1.5x, desktops at 2x;
+  - if the median frame time passes 22 ms (under about 45 fps), the resolution steps down 0.25 at a time, to 1x at the lowest.
+  - The target audience uses current mid-to-upper phones; this is a safety net, not a downgrade. Three taps on the concept tag show the frame-rate readout on a real phone.
+- **Desktop hero rebuilt** as one left-to-right reading line: eyebrow "First release · Autumn 2027" (a demo date), the headline in two lines, the supporting line, then the button. The arch stands on the right as the stage. The phone layout is unchanged (approved as is).
+- **Favicon and touch icon** cut from the crest monogram (`public/mc/favicon.svg`, `apple-touch-icon.png`).
+
+Not done:
+- **Shorter collection on phones:** the user was unsure it helps, so it's left as is.
+- **Smoke and leaf props:** waiting for that art. The smoke fits the Mansfield section best, so it comes with the expansion.
+
+## 22. From the 2026-12-07 meeting summary (Chudney Gadson and Gabriel Johnson)
+
+Recorded from the Tactiq summary the user supplied:
+- Brand is wine and travel. Core systems should be live by 2027-03-01.
+- Channels:
+  - business email;
+  - a separate phone/WhatsApp;
+  - Instagram first, Facebook fine, TikTok and LinkedIn later;
+  - forms with autoresponders and a lightweight CRM.
+- Membership (later phase):
+  - recurring shipments at a discount;
+  - pre-orders;
+  - a member portal or tab on the site.
+- Wine tours and education. The example tour is 2027-12-02 to 2027-12-11.
+- Mansfield Cellars is named for her grandfather, Mansfield Sellers, the town bootlegger. It is the vintage, robust red line; Mahogany Chappelle is the luxury and celebratory line (Chardonnay, rosé, Moscato, dessert).
+- Positioning: Black-owned, woman-centred, family legacy, refinement over time. Preference for Black winemakers, ideally in Africa or South Africa.
+- The motif of sisterlocks as vineyard rows (growth) is already in the Her Vineyard illustration.
+- Open: membership details (billing, fulfilment, name), and the winemaker and distribution choice (she is still interviewing winemakers).
+- No photos of Chudney, Mansfield vector logo or new favicon art will be supplied. The site works without them: typographic and illustrated treatments instead.

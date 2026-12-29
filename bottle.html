@@ -8,7 +8,17 @@
     <title>Mahogany Chappelle bottle prototype (concept)</title>
     <meta name="claude:search" content="Concept landing page for a wine brand on a velvet-black ground. A 3D wine bottle rises into an arched portal, then turns through five wines as you scroll, with a colour wipe for each. Ends in a three-step sign-up for a first-release interest list and a partner introduction form. Motion website prototype, scroll-driven product showcase." />
     <link rel="icon" href="mc/crest.svg" />
-    <script>document.documentElement.classList.add("mc-js");</script>
+    <link rel="icon" href="mc/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="mc/apple-touch-icon.png" />
+    <script>
+      (function (d) {
+        d.classList.add("mc-js");
+        // Opening plays once per visit, and never with reduced motion.
+        var seen = false;
+        try { seen = sessionStorage.getItem("mc-intro-seen"); } catch (e) {}
+        if (!seen && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("mc-intro");
+      })(document.documentElement);
+    </script>
     <script type="module" src="/src/bottle/main.js"></script>
   </head>
   <body>
@@ -21,6 +31,7 @@
 
       <main id="top">
         <section class="mc-hero" aria-labelledby="mc-hero-title">
+          <p class="mc-hero__eyebrow" data-mc-intro>First release <span aria-hidden="true">&middot;</span> Autumn 2027</p>
           <h1 id="mc-hero-title" class="mc-hero__title">
             <span class="mc-hero__word mc-hero__word--a">Better</span>
             <span class="mc-arch mc-arch--hero" data-mc-anchor="hero" data-key="rose" aria-hidden="true">
@@ -28,8 +39,8 @@
             </span>
             <span class="mc-hero__word mc-hero__word--b">with <em>time.</em></span>
           </h1>
-          <p class="mc-hero__sub">Three generations of patience, poured for the woman you are becoming. The first bottles are coming.</p>
-          <a class="mc-button" href="#first-pour">Join the first pour</a>
+          <p class="mc-hero__sub" data-mc-intro>Three generations of patience, poured for the woman you are becoming. The first bottles arrive in autumn 2027.</p>
+          <a class="mc-button" href="#first-pour" data-mc-intro>Join the first pour</a>
           <img class="mc-prop mc-prop--hero" data-mc-drift="-40" src="mc/grapes.webp" alt="" width="582" height="970" aria-hidden="true" />
         </section>
 
@@ -87,6 +98,7 @@
           </div>
 
           <div class="mc-flow" data-mc-signup>
+            <div class="mc-progress" data-progress data-at="1" aria-hidden="true"><span></span><span></span><span></span></div>
             <!-- Guest path: three short steps -->
             <form class="mc-step" data-step="email" novalidate>
               <p class="mc-step__count">Step 1 of 3</p>
@@ -147,6 +159,7 @@
             </form>
 
             <div class="mc-step mc-done" data-step="done" hidden>
+              <span class="mc-seal" aria-hidden="true"><img src="mc/crest.svg" alt="" width="600" height="640" /></span>
               <h3 tabindex="-1" data-done-title>Your place is saved.</h3>
               <p data-done-line>We will write the day the first bottles are ready.</p>
               <p class="mc-note">Concept prototype: nothing was sent.</p>
