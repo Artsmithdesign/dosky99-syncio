@@ -80,6 +80,15 @@ export function mount(el, options = {}) {
       gsap.set(wipes, { clipPath: (j) => (j === 0 ? FULL : NONE) });
       gsap.set(wines, { opacity: (j) => (j === 0 ? 1 : 0), y: (j) => (j === 0 ? 0 : 12) });
 
+      // Line-art props drift a little slower than the page.
+      el.querySelectorAll("[data-mc-drift]").forEach((prop) => {
+        gsap.to(prop, {
+          y: Number(prop.dataset.mcDrift),
+          ease: "none",
+          scrollTrigger: { trigger: prop.parentElement, start: "top bottom", end: "bottom top", scrub: true },
+        });
+      });
+
       // Step 1b: the bottle travels from the hero arch into the collection
       // arch, turning once; the label is swapped while it faces away.
       ScrollTrigger.create({

@@ -55,6 +55,41 @@ h3 {
 
 .mc {
   position: relative;
+  overflow-x: clip; /* props and the full-bleed room may cross the edge */
+}
+
+/* Tasting-room photograph inside the arches. A low glow behind the bottle
+   keeps the near-black glass readable against the dark room. */
+.mc-arch.mc-arch--hero,
+.mc-arch.mc-arch--collection {
+  background:
+    radial-gradient(60% 42% at 50% 74%, rgb(122 31 51 / 0.62), transparent 72%),
+    url("./img/room-tall.webp") 50% 100% / cover,
+    var(--raised);
+}
+
+/* Line-art props: decoration only, they drift with the scroll. */
+.mc-prop {
+  position: absolute;
+  z-index: -1;
+  height: auto;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.mc-prop--hero {
+  left: max(-3rem, calc(50% - 46rem));
+  bottom: 12%;
+  width: clamp(7rem, 13vw, 12rem);
+  transform: rotate(-14deg);
+}
+
+.mc-prop--reserve {
+  right: max(-2rem, calc(50% - 44rem));
+  top: 3rem;
+  width: clamp(6rem, 10vw, 9.5rem);
+  transform: scaleX(-1) rotate(-10deg);
+  opacity: 0.4;
 }
 
 /* Header */
@@ -111,6 +146,8 @@ h3 {
 
 /* Hero */
 .mc-hero {
+  position: relative;
+  isolation: isolate;
   min-height: 100dvh;
   display: grid;
   align-content: center;
@@ -266,19 +303,26 @@ h3 {
   height: min(calc(min(24rem, 38vw) * 1.75), 82dvh);
 }
 
+/* Each wine's wipe: the same room, washed with that wine's accent from
+   the table up, so the candles stay visible at the edges. */
 .mc-wipe {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    110% 75% at 50% 88%,
-    var(--accent) 0%,
-    color-mix(in srgb, var(--accent) 45%, var(--velvet)) 55%,
-    var(--raised) 100%
-  );
+  background:
+    radial-gradient(
+      95% 70% at 50% 86%,
+      color-mix(in srgb, var(--accent) 88%, transparent) 0%,
+      color-mix(in srgb, var(--accent) 38%, transparent) 50%,
+      transparent 82%
+    ),
+    url("./img/room-tall.webp") 50% 100% / cover,
+    var(--raised);
 }
 
 /* First pour: sign-up flow */
 .mc-reserve {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
   align-items: center;
@@ -287,6 +331,17 @@ h3 {
   margin: 0 auto;
   padding: clamp(5rem, 14vh, 9rem) clamp(1.25rem, 4vw, 3rem);
   border-top: 1px solid var(--rule);
+}
+
+/* Full-bleed tasting room behind the sign-up, kept low so the form leads. */
+.mc-reserve::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background:
+    linear-gradient(var(--velvet), rgb(18 13 14 / 0.5) 30%, rgb(18 13 14 / 0.62) 70%, var(--velvet)),
+    url("./img/room-wide.webp") 50% 100% / cover;
 }
 
 .mc-reserve h2 {

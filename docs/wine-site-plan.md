@@ -313,3 +313,10 @@ Section "The first pour is worth the wait." beside the Her Vineyard illustration
 ## 19. One bottle, one label (decided 2026-12-28)
 
 The client has no signature wines yet, so every wine uses the same bottle and the same label design. Our concept label is drawn in code (`src/bottle/label.js`): black ground, double gold frame, the crest, a short rule in the wine's accent colour, the wine's name in tracked capitals and "FIRST RELEASE". Wines differ only in name, accent colour and the faint tint of the glass. A wine added in WordPress gets its label automatically from its name and accent fields, with no artwork file. The per-wine PNG labels were removed.
+
+## 20. Generated assets placed (2026-12-28)
+
+- Tasting room, portrait (`src/bottle/img/room-tall.webp`): inside the hero and collection arches. The bottle stands on the table; each wine's colour washes the room from the table up, so the candles stay visible at the edges.
+- Tasting room, wide (`src/bottle/img/room-wide.webp`): full-width, kept dim behind the sign-up.
+- Grape line art (`public/mc/grapes.webp`, gold on transparent): two props, lower left of the hero and upper right of the sign-up. They drift slower than the page while scrolling (none with reduced motion).
+- Still wanted from the same set: a single vine leaf, a tendril and the smoke wisps (prompts in `docs/asset-prompts.md`), so the props aren't all the same cluster.
