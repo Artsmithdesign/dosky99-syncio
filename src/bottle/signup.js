@@ -8,7 +8,7 @@ const WINE_NAMES = {
   rose: "Rosé",
   moscato: "Moscato",
   dessert: "Dessert Wine",
-  mansfield: "Mansfield Cellars reds",
+  mansfield: "Mansfield Cellars Merlot",
 };
 
 const listOf = (items) =>
@@ -139,6 +139,7 @@ export function mountSignup(root, { onSubmit } = {}) {
       show("email");
     } else if (b.hasAttribute("data-restart")) {
       for (const form of root.querySelectorAll("form")) form.reset();
+      note.hidden = true;
       state = blank();
       show("email");
     }
@@ -146,6 +147,27 @@ export function mountSignup(root, { onSubmit } = {}) {
 
   root.addEventListener("submit", onFormSubmit);
   root.addEventListener("click", onClick);
+
+  // Links elsewhere on the page ("Ask about membership", "Save a seat")
+  // pre-tick their choice, so the visitor lands on step 1 already noted.
+  const note = root.querySelector("[data-mc-prefill-note]");
+  function onPrefill(e) {
+    const link = e.target.closest("[data-mc-prefill]");
+    if (!link) return;
+    const [field, value] = link.dataset.mcPrefill.split(":");
+    if (state.path !== "guest" || state.step === "done") {
+      for (const form of root.querySelectorAll("form")) form.reset();
+      state = blank();
+      show("email", false);
+    }
+    const input = root.querySelector(`input[name="${field}"][value="${value}"]`);
+    if (!input) return;
+    input.checked = true;
+    const label = input.closest("label")?.textContent.trim();
+    note.textContent = `Noted: ${label}. You can change this on the next steps.`;
+    note.hidden = false;
+  }
+  document.addEventListener("click", onPrefill);
 
   // Keep the step and answers across a hot reload of the hosted demo.
   const hot = window.claude?.hot;
@@ -177,5 +199,6 @@ export function mountSignup(root, { onSubmit } = {}) {
   return function unmount() {
     root.removeEventListener("submit", onFormSubmit);
     root.removeEventListener("click", onClick);
+    document.removeEventListener("click", onPrefill);
   };
 }

@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { makeLabels } from "./label.js";
 import { playIntro } from "./intro.js";
+import { ageGate } from "./gate.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,6 +37,11 @@ export function mount(el, options = {}) {
   const heroFallback = heroAnchor.querySelector(".mc-fallback");
   let labelUrls = null; // data: URLs of the drawn labels, for the no-WebGL view
   const varietals = picks.map((b) => ({ ...b.dataset }));
+  // Third stop: the Mansfield Cellars arch, with its own label and glass.
+  const mansAnchor = el.querySelector('[data-mc-anchor="mansfield"]');
+  const mansWine = mansAnchor ? { ...mansAnchor.dataset } : null;
+  const allWines = mansWine ? [...varietals, mansWine] : varietals;
+  let mansGlinted = false;
   const heroKey = heroAnchor.dataset.key;
   const last = varietals.length - 1;
 
@@ -178,6 +184,25 @@ export function mount(el, options = {}) {
     const y = mixNum(A.bottom, B.bottom, k) - h / 2 + state.rise * h * 0.18;
     const { sway, light } = idle();
     const glint = state.glint;
+
+    // Mansfield: once the collection has gone, the bottle turns half a
+    // revolution into the Mansfield arch as it scrolls up into view.
+    if (mansAnchor) {
+      const mr = mansAnchor.getBoundingClientRect();
+      if (mr.top < window.innerHeight && collAnchor.getBoundingClientRect().bottom < 0) {
+        const M = fit(mr);
+        const q = smooth(0, 1, (window.innerHeight - mr.top) / (window.innerHeight * 0.75));
+        if (q > 0.995 && !mansGlinted && !reduce) {
+          mansGlinted = true;
+          gsap.fromTo(state, { glint: 0.001 }, { glint: 1, duration: 0.9, ease: "power1.inOut" });
+        }
+        return {
+          x: M.x, y: M.bottom - M.h / 2, h: M.h, light, glint,
+          rotation: (reduce ? 0 : -(1 - q) * Math.PI) + sway,
+          from: mansWine.key, to: mansWine.key, mix: 0,
+        };
+      }
+    }
     if (t < 1) {
       return {
         x, y, h, light, glint,
@@ -277,7 +302,7 @@ export function mount(el, options = {}) {
     lastSig = "";
   });
 
-  const labelsReady = makeLabels(varietals, el.dataset.mcCrest);
+  const labelsReady = makeLabels(allWines, el.dataset.mcCrest);
 
   // No WebGL: show the drawn labels flat in the arches instead.
   async function fail(err) {
@@ -287,19 +312,21 @@ export function mount(el, options = {}) {
     const labels = await labelsReady;
     labelUrls = Object.fromEntries(Object.entries(labels).map(([k, c]) => [k, c.toDataURL("image/png")]));
     heroFallback.src = labelUrls[heroKey];
+    if (mansWine) mansAnchor.querySelector(".mc-fallback").src = labelUrls[mansWine.key];
     fallback.src = labelUrls[varietals[active].key];
   }
 
   async function load() {
     try {
       const [{ createBottleScene }, labels] = [await import("./scene.js"), await labelsReady];
-      const s = await createBottleScene(canvas, varietals, labels, { pixelRatio });
+      const s = await createBottleScene(canvas, allWines, labels, { pixelRatio });
       if (disposed) return s.dispose();
       scene3d = s;
       scene3d.resize(canvas.clientWidth, canvas.clientHeight);
       ro.observe(canvas);
       gsap.ticker.add(tick);
-      if (state.rise > 0) {
+      await gateReady;
+      if (state.rise > 0 && !disposed) {
         // The bottle rises into the arch, never before the outline has begun.
         const wait = Math.max(0, 0.45 - (performance.now() - started) / 1000);
         gsap.to(state, { rise: 0, duration: 1.8, ease: "expo.out", delay: wait });
@@ -309,8 +336,13 @@ export function mount(el, options = {}) {
     }
   }
 
-  const started = performance.now();
-  const stopIntro = playIntro(el.querySelector(".mc-hero"));
+  // The 21+ check comes first on a first visit; the opening follows it.
+  let started = performance.now();
+  let stopIntro = () => {};
+  const gateReady = ageGate(el.querySelector("[data-mc-gate]")).then(() => {
+    started = performance.now();
+    if (!disposed) stopIntro = playIntro(el.querySelector(".mc-hero"));
+  });
 
   if (webglAvailable()) {
     el.appendChild(canvas);

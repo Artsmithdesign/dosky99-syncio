@@ -6,8 +6,7 @@
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#120D0E" />
     <title>Mahogany Chappelle bottle prototype (concept)</title>
-    <meta name="claude:search" content="Concept landing page for a wine brand on a velvet-black ground. A 3D wine bottle rises into an arched portal, then turns through five wines as you scroll, with a colour wipe for each. Ends in a three-step sign-up for a first-release interest list and a partner introduction form. Motion website prototype, scroll-driven product showcase." />
-    <link rel="icon" href="mc/crest.svg" />
+    <meta name="claude:search" content="Concept landing page for a wine brand on a velvet-black ground. A 3D wine bottle rises into an arched portal, then turns through five wines as you scroll, with a colour wipe for each. Then a founder story, a parchment-toned section for a red-wine sub-label where the bottle turns to a cream label, a founding membership, a South Africa wine journey with a ten-day timeline, a three-step sign-up and partner form, a footer and a 21+ age check. Motion website prototype, scroll-driven product showcase." />
     <link rel="icon" href="mc/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="mc/apple-touch-icon.png" />
     <script>
@@ -16,6 +15,10 @@
         // Opening plays once per visit, and never with reduced motion.
         var seen = false;
         try { seen = sessionStorage.getItem("mc-intro-seen"); } catch (e) {}
+        var adult = false;
+        try { adult = localStorage.getItem("mc-age-ok"); } catch (e) {}
+        // First visit: the 21+ check comes first, and the opening waits for it.
+        if (!adult) d.classList.add("mc-gate");
         if (!seen && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("mc-intro");
       })(document.documentElement);
     </script>
@@ -23,10 +26,23 @@
   </head>
   <body>
     <div class="mc" data-mc-motion data-mc-crest="mc/crest.svg">
-      <header class="mc-header">
+      <header class="mc-header" data-mc-header>
         <a class="mc-brand" href="#top">
           <img src="mc/logo-horizontal-gold.svg" alt="Mahogany Chappelle Wines, Better With Time" width="1010" height="240" />
         </a>
+        <nav class="mc-nav" aria-label="Main">
+          <button class="mc-nav__toggle" type="button" aria-expanded="false" aria-controls="mc-menu" data-mc-menu-toggle>
+            <span class="mc-nav__toggle-label">Menu</span>
+          </button>
+          <ul class="mc-nav__list" id="mc-menu" data-mc-menu>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#story">Our story</a></li>
+            <li><a href="#mansfield">Mansfield Cellars</a></li>
+            <li><a href="#membership">Membership</a></li>
+            <li><a href="#journeys">Journeys</a></li>
+            <li class="mc-nav__cta"><a class="mc-button mc-button--small" href="#first-pour">Join the first pour</a></li>
+          </ul>
+        </nav>
       </header>
 
       <main id="top">
@@ -44,7 +60,7 @@
           <img class="mc-prop mc-prop--hero" data-mc-drift="-40" src="mc/grapes.webp" alt="" width="582" height="970" aria-hidden="true" />
         </section>
 
-        <section class="mc-collection" data-mc-collection aria-labelledby="mc-collection-title">
+        <section class="mc-collection" id="collection" data-mc-collection aria-labelledby="mc-collection-title">
           <div class="mc-collection__inner">
             <div class="mc-collection__copy">
               <h2 id="mc-collection-title" class="mc-collection__title">The collection</h2>
@@ -89,12 +105,102 @@
           </div>
         </section>
 
+        <section class="mc-story" id="story" aria-labelledby="mc-story-title">
+          <figure class="mc-story__art" data-mc-reveal="art">
+            <img src="mc/her-vineyard.webp" alt="Line drawing of a woman in profile whose sisterlocks become rows of vines, with a farmhouse and grapes woven in." width="900" height="900" loading="lazy" />
+          </figure>
+          <div class="mc-story__copy">
+            <p class="mc-eyebrow" data-mc-reveal>Our story</p>
+            <h2 id="mc-story-title" data-mc-reveal>A family name, poured with patience.</h2>
+            <p data-mc-reveal>Chappelle is the name Chudney Gadson was born with. Mahogany Chappelle carries it forward, along with what three generations handed down: patience, a reason to celebrate, and the belief that the best things deepen with time.</p>
+            <p data-mc-reveal>The vines in her hair are growth made visible. Each row is a year; each year, a little richer.</p>
+            <p data-mc-reveal>She is seeking out Black winemakers, with South Africa at the heart of the search, to make wines for women who mark their milestones with something worth pouring.</p>
+            <p class="mc-story__sign" data-mc-reveal>Chudney Gadson, founder</p>
+          </div>
+        </section>
+
+        <section class="mc-mansfield" id="mansfield" data-mc-mansfield aria-labelledby="mc-mansfield-title">
+          <div class="mc-mansfield__stage">
+            <svg class="mc-smoke" viewBox="0 0 160 420" aria-hidden="true" data-mc-smoke>
+              <path d="M78 420 C 48 360, 108 320, 80 262 S 46 160, 82 104 S 104 40, 92 0" />
+              <path d="M96 420 C 120 372, 72 336, 100 286 S 130 196, 104 150 S 84 80, 112 30" />
+            </svg>
+            <div class="mc-arch mc-arch--mansfield" data-mc-anchor="mansfield" data-key="mansfield" data-name="Merlot" data-glass="#170A0B" data-style="mansfield" aria-hidden="true">
+              <img class="mc-fallback" src="mc/labels/mansfield.jpg" alt="" width="422" height="788" />
+            </div>
+          </div>
+          <div class="mc-mansfield__copy">
+            <p class="mc-eyebrow" data-mc-reveal>A house within the house</p>
+            <h2 id="mc-mansfield-title" class="mc-mansfield__title" data-mc-reveal>Mansfield <span>Cellars</span></h2>
+            <p class="mc-mansfield__lede" data-mc-reveal>Robust reds, starting with a Merlot.</p>
+            <p data-mc-reveal>Named for Chudney's grandfather, Mansfield Sellers, remembered as the town bootlegger. Mansfield Cellars is the vintage line of the house: deeper, darker wines, made to be opened slowly and talked over late.</p>
+            <a class="mc-button mc-button--ink" href="#first-pour" data-mc-prefill="wines:mansfield" data-mc-reveal>Wait for the Merlot</a>
+          </div>
+        </section>
+
+        <section class="mc-members" id="membership" aria-labelledby="mc-members-title">
+          <div class="mc-members__head">
+            <p class="mc-eyebrow" data-mc-reveal>Founding membership</p>
+            <h2 id="mc-members-title" data-mc-reveal>A seat at the first table.</h2>
+            <p data-mc-reveal>Membership opens with the first release. Founding members are the first we write to.</p>
+          </div>
+          <ol class="mc-members__list">
+            <li data-mc-reveal>
+              <span class="mc-numeral" aria-hidden="true">I</span>
+              <h3>Member pricing</h3>
+              <p>Wine sent on a schedule that suits you, at prices kept for members.</p>
+            </li>
+            <li data-mc-reveal>
+              <span class="mc-numeral" aria-hidden="true">II</span>
+              <h3>First to pour</h3>
+              <p>Pre-orders open to members before anyone else.</p>
+            </li>
+            <li data-mc-reveal>
+              <span class="mc-numeral" aria-hidden="true">III</span>
+              <h3>Your own cellar door</h3>
+              <p>A members' area to manage your shipments. Coming after launch.</p>
+            </li>
+          </ol>
+          <div class="mc-members__foot" data-mc-reveal>
+            <a class="mc-button" href="#first-pour" data-mc-prefill="interests:founding-membership">Ask about membership</a>
+            <p class="mc-note">Membership details are being finalised.</p>
+          </div>
+        </section>
+
+        <section class="mc-journeys" id="journeys" data-mc-journeys aria-labelledby="mc-journeys-title">
+          <div class="mc-journeys__head">
+            <p class="mc-eyebrow" data-mc-reveal>Wine journeys</p>
+            <h2 id="mc-journeys-title" data-mc-reveal>Ten days in the South African winelands.</h2>
+          </div>
+          <div class="mc-route" aria-hidden="true">
+            <span class="mc-route__line" data-mc-route-line></span>
+            <span class="mc-route__day" data-mc-route-day></span><span class="mc-route__day" data-mc-route-day></span><span class="mc-route__day" data-mc-route-day></span><span class="mc-route__day" data-mc-route-day></span><span class="mc-route__day" data-mc-route-day></span><span class="mc-route__day" data-mc-route-day></span><span class="mc-route__day" data-mc-route-day></span><span class="mc-route__day" data-mc-route-day></span><span class="mc-route__day" data-mc-route-day></span><span class="mc-route__day" data-mc-route-day></span>
+          </div>
+          <p class="mc-journeys__dates" data-mc-reveal><time datetime="2027-12-02">2</time>&ndash;<time datetime="2027-12-11">11 December 2027</time></p>
+          <div class="mc-journeys__cols">
+            <div data-mc-reveal>
+              <h3>The South Africa journey</h3>
+              <p>Travel with Chudney through the winelands: cellar visits, tastings with the people who make the wine, and long evenings at the table.</p>
+              <a class="mc-button" href="#first-pour" data-mc-prefill="interests:south-africa-2027">Save a seat</a>
+            </div>
+            <div data-mc-reveal>
+              <h3>Wine education</h3>
+              <p>Tastings and classes for anyone who wants to know what is in the glass, and why it tastes the way it does.</p>
+              <a class="mc-link" href="#first-pour" data-mc-prefill="interests:tastings">Hear about tastings</a>
+            </div>
+          </div>
+        </section>
+
         <section class="mc-reserve" id="first-pour" aria-labelledby="mc-reserve-title">
           <img class="mc-prop mc-prop--reserve" data-mc-drift="-60" src="mc/grapes.webp" alt="" width="582" height="970" loading="lazy" aria-hidden="true" />
           <div class="mc-reserve__intro">
             <h2 id="mc-reserve-title">The first pour is worth the wait.</h2>
             <p>Save your place and we will write the day the first bottles are ready.</p>
-            <img class="mc-reserve__art" src="mc/her-vineyard.webp" alt="" width="900" height="900" loading="lazy" />
+            <ul class="mc-reserve__list">
+              <li>First word when the bottles are ready</li>
+              <li>Founding membership, before it opens</li>
+              <li>Seats on the South Africa journey</li>
+            </ul>
           </div>
 
           <div class="mc-flow" data-mc-signup>
@@ -102,6 +208,7 @@
             <!-- Guest path: three short steps -->
             <form class="mc-step" data-step="email" novalidate>
               <p class="mc-step__count">Step 1 of 3</p>
+              <p class="mc-prefill-note" data-mc-prefill-note hidden></p>
               <h3 tabindex="-1">Your place</h3>
               <label for="su-email">Email</label>
               <input id="su-email" name="email" type="email" autocomplete="email" required aria-describedby="su-email-err" />
@@ -127,7 +234,7 @@
                   <label><input id="su-w-rose" type="checkbox" name="wines" value="rose" /><span>Rosé</span></label>
                   <label><input id="su-w-moscato" type="checkbox" name="wines" value="moscato" /><span>Moscato</span></label>
                   <label><input id="su-w-dessert" type="checkbox" name="wines" value="dessert" /><span>Dessert Wine</span></label>
-                  <label><input id="su-w-mansfield" type="checkbox" name="wines" value="mansfield" /><span>Mansfield Cellars reds</span></label>
+                  <label><input id="su-w-mansfield" type="checkbox" name="wines" value="mansfield" /><span>Mansfield Cellars Merlot</span></label>
                 </div>
               </fieldset>
               <div class="mc-step__actions">
@@ -200,6 +307,46 @@
           </div>
         </section>
       </main>
+
+      <footer class="mc-footer">
+        <div class="mc-footer__brand">
+          <img src="mc/crest.svg" alt="Mahogany Chappelle Wines, Better With Time" width="600" height="640" loading="lazy" />
+        </div>
+        <nav class="mc-footer__nav" aria-label="Footer">
+          <h2 class="mc-footer__head">Visit</h2>
+          <ul>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#story">Our story</a></li>
+            <li><a href="#mansfield">Mansfield Cellars</a></li>
+            <li><a href="#membership">Membership</a></li>
+            <li><a href="#journeys">Journeys</a></li>
+          </ul>
+        </nav>
+        <div class="mc-footer__contact">
+          <h2 class="mc-footer__head">Write to us</h2>
+          <ul>
+            <li><a href="#first-pour">Email</a></li>
+            <li><a href="#first-pour">WhatsApp</a></li>
+            <li><a href="#first-pour">Instagram</a></li>
+            <li><a href="#first-pour">Facebook</a></li>
+          </ul>
+          <p class="mc-note">Contact details are placeholders in this concept.</p>
+        </div>
+        <div class="mc-footer__legal">
+          <p>Enjoy responsibly. You must be 21 or older to join or order.</p>
+          <p><a href="#top">Privacy</a> <span aria-hidden="true">&middot;</span> <a href="#top">Terms</a> <span aria-hidden="true">&middot;</span> &copy; 2027 Mahogany Chappelle</p>
+        </div>
+      </footer>
+
+      <dialog class="mc-agegate" data-mc-gate aria-labelledby="mc-gate-title">
+        <img src="mc/crest.svg" alt="" width="600" height="640" />
+        <h2 id="mc-gate-title">Are you 21 or older?</h2>
+        <p data-mc-gate-line>Mahogany Chappelle wines are for adults of legal drinking age.</p>
+        <div class="mc-agegate__actions">
+          <button class="mc-button" type="button" data-mc-gate-yes>Yes, I am 21 or older</button>
+          <button class="mc-link" type="button" data-mc-gate-no>Not yet</button>
+        </div>
+      </dialog>
 
       <p class="mc-concept">Concept prototype. Label is our concept, not final packaging.</p>
     </div>

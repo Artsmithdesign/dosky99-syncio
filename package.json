@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@fontsource/cinzel": "^6.0.0",
     "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/im-fell-english": "^6.0.0",
     "@fontsource/jost": "^5.3.1",
     "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/react": "^13.4.0",

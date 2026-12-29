@@ -94,16 +94,42 @@ h3 {
 
 /* Header */
 .mc-header {
-  position: absolute;
+  position: fixed;
   inset: 0 0 auto;
   z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
   padding: 1.5rem clamp(1.25rem, 4vw, 3rem);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.35s ease,
+    padding 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.mc-header.is-scrolled {
+  padding-block: 0.75rem;
+  border-bottom-color: rgb(90 74 51 / 0.45);
+  background: rgb(18 13 14 / 0.88);
+  backdrop-filter: blur(10px);
+}
+
+.mc-brand {
+  position: relative;
+  z-index: 2;
 }
 
 .mc-brand img {
   display: block;
   width: auto;
   height: clamp(2.25rem, 4vw, 3rem);
+  transition: height 0.35s ease;
+}
+
+.is-scrolled .mc-brand img {
+  height: clamp(2rem, 3vw, 2.5rem);
 }
 
 .mc-brand {
@@ -922,5 +948,616 @@ h3 {
 
   .mc-progress span {
     transition: none;
+  }
+}
+
+/* ---------- Expansion: navigation ---------- */
+.mc-nav__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.2vw, 2.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-nav__list a:not(.mc-button) {
+  color: var(--ink-muted);
+  font: 500 0.75rem/1 var(--body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.mc-nav__list a:not(.mc-button):hover {
+  color: var(--ink);
+}
+
+.mc-button--small {
+  min-height: 2.5rem;
+  padding: 0 1.1rem;
+  font-size: 0.75rem;
+}
+
+.mc-nav__toggle {
+  position: relative;
+  z-index: 2;
+  display: none;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 0.75rem/1 var(--body);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .mc-nav__toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Full-screen menu: large serif links, one per line. */
+  .mc-nav__list {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+    background: var(--velvet);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.35s ease,
+      visibility 0s linear 0.35s;
+  }
+
+  .is-open .mc-nav__list {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.35s ease;
+  }
+
+  .mc-nav__list a:not(.mc-button) {
+    color: var(--ink);
+    font: 400 clamp(2rem, 7vw, 2.75rem) / 1.1 var(--display);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .mc-nav__cta {
+    margin-top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---------- Shared section type ---------- */
+.mc-eyebrow {
+  margin: 0 0 1.25rem;
+  color: var(--gold);
+  font: 500 0.8125rem/1.2 var(--body);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.mc-story h2,
+.mc-members h2,
+.mc-journeys h2 {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.05;
+}
+
+/* ---------- Our story ---------- */
+.mc-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+  align-items: center;
+  gap: clamp(3rem, 8vw, 7rem);
+  max-width: 74rem;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: clamp(6rem, 16vh, 10rem) clamp(1.25rem, 4vw, 3rem);
+}
+
+.mc-story__art {
+  margin: 0;
+  justify-self: center;
+}
+
+.mc-story__art img {
+  display: block;
+  width: min(100%, 32rem);
+  height: auto;
+}
+
+.mc-story__copy h2 {
+  margin-bottom: 1.75rem;
+}
+
+.mc-story__copy p:not(.mc-eyebrow) {
+  margin: 0 0 1.25rem;
+  color: var(--ink-muted);
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+
+.mc-story__copy .mc-story__sign {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  color: var(--gilt);
+  font: italic 400 1.5rem/1.2 var(--display);
+}
+
+.mc-story__sign::before {
+  content: "";
+  width: 2.5rem;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* ---------- Mansfield Cellars: the page turns to parchment ---------- */
+.mc-mansfield {
+  --parchment: #eee3cb;
+  --cellar: #1b1713;
+  --oak: #5c3d24;
+  --brass: #9c7a42;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 34rem);
+  justify-content: center;
+  align-items: center;
+  gap: clamp(3rem, 8vw, 8rem);
+  min-height: 100dvh;
+  padding: clamp(9rem, 24vh, 14rem) clamp(1.25rem, 5vw, 4rem);
+  background: var(--parchment);
+  color: var(--cellar);
+}
+
+/* Soft edges so velvet melts into parchment and back. */
+.mc-mansfield::before,
+.mc-mansfield::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: clamp(5rem, 18vh, 10rem);
+  pointer-events: none;
+}
+
+.mc-mansfield::before {
+  top: 0;
+  background: linear-gradient(var(--velvet), rgb(238 227 203 / 0));
+}
+
+.mc-mansfield::after {
+  bottom: 0;
+  background: linear-gradient(rgb(238 227 203 / 0), var(--velvet));
+}
+
+.mc-mansfield :focus-visible {
+  outline-color: var(--cellar);
+}
+
+.mc-mansfield__stage,
+.mc-mansfield__copy {
+  position: relative;
+  z-index: 1;
+}
+
+.mc-arch--mansfield {
+  width: min(22rem, 34vw);
+  aspect-ratio: 1 / 1.75;
+  background: radial-gradient(75% 55% at 50% 82%, #8a5a33 0%, var(--oak) 42%, var(--cellar) 100%);
+  box-shadow: inset 0 0 0 1px var(--brass);
+}
+
+.mc-smoke {
+  position: absolute;
+  left: 58%;
+  bottom: 80%;
+  width: clamp(5rem, 8vw, 7.5rem);
+  height: auto;
+  fill: none;
+  stroke: var(--brass);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  opacity: 0.85;
+  transform-origin: 50% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mc-smoke {
+    animation: mc-smoke-sway 9s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes mc-smoke-sway {
+  from {
+    transform: translateX(-5px) rotate(-2deg);
+  }
+  to {
+    transform: translateX(6px) rotate(2.5deg);
+  }
+}
+
+.mc-mansfield .mc-eyebrow {
+  color: var(--oak);
+}
+
+.mc-mansfield__title {
+  margin-bottom: 1rem;
+  font: 500 clamp(2.75rem, 6vw, 5.25rem) / 1 "Cinzel", "Times New Roman", serif;
+  letter-spacing: 0.04em;
+}
+
+.mc-mansfield__title span {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--oak);
+  font-size: 0.42em;
+  letter-spacing: 0.42em;
+}
+
+.mc-mansfield__lede {
+  margin: 0 0 1.5rem;
+  color: var(--oak);
+  font: italic 400 clamp(1.4rem, 2.4vw, 1.75rem) / 1.3 "IM Fell English", Georgia, serif;
+}
+
+.mc-mansfield__copy p:not(.mc-eyebrow):not(.mc-mansfield__lede) {
+  max-width: 32rem;
+  margin: 0 0 2rem;
+  color: #3b2f25;
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+
+.mc-button--ink {
+  border-color: var(--cellar);
+  background: var(--cellar);
+  color: var(--parchment);
+}
+
+.mc-button--ink:hover {
+  border-color: var(--oak);
+  background: var(--oak);
+}
+
+/* ---------- Founding membership ---------- */
+.mc-members {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: clamp(6rem, 16vh, 10rem) clamp(1.25rem, 4vw, 3rem);
+}
+
+.mc-members__head {
+  max-width: 40rem;
+}
+
+.mc-members__head p:not(.mc-eyebrow) {
+  margin: 1.25rem 0 0;
+  color: var(--ink-muted);
+  font-size: 1.125rem;
+}
+
+.mc-members__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin: clamp(3rem, 7vh, 4.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-members__list li {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.mc-numeral {
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--gold);
+  font: italic 400 2.5rem/1 var(--display);
+}
+
+.mc-members__list h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.625rem;
+}
+
+.mc-members__list p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.mc-members__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: clamp(2.5rem, 6vh, 3.5rem);
+}
+
+.mc-members__foot .mc-note {
+  margin: 0;
+}
+
+/* ---------- Wine journeys ---------- */
+.mc-journeys {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: clamp(6rem, 16vh, 10rem) clamp(1.25rem, 4vw, 3rem);
+  border-top: 1px solid var(--rule);
+}
+
+.mc-journeys__head {
+  max-width: 44rem;
+}
+
+.mc-route {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 1.5rem;
+  margin: clamp(3rem, 7vh, 4.5rem) 0 1.25rem;
+}
+
+.mc-route__line {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--gold);
+  transform-origin: left center;
+}
+
+.mc-route__day {
+  position: relative;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 5px var(--velvet);
+}
+
+.mc-journeys__dates {
+  margin: 0 0 clamp(2.5rem, 6vh, 3.5rem);
+  color: var(--gilt);
+  font: 400 clamp(2.5rem, 7vw, 6rem) / 1 var(--display);
+  letter-spacing: -0.01em;
+}
+
+.mc-journeys__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.mc-journeys__cols h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.875rem;
+}
+
+.mc-journeys__cols p {
+  max-width: 30rem;
+  margin: 0 0 1.75rem;
+  color: var(--ink-muted);
+  font-size: 1.0625rem;
+}
+
+/* ---------- Sign-up additions ---------- */
+.mc-reserve__list {
+  display: grid;
+  gap: 0.875rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink);
+}
+
+.mc-reserve__list li {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.mc-reserve__list li::before {
+  content: "";
+  flex: none;
+  width: 1.5rem;
+  height: 1px;
+  background: var(--gold);
+}
+
+.mc-prefill-note {
+  margin: 0;
+  color: var(--gilt);
+  font-size: 0.875rem;
+}
+
+.mc-prefill-note[hidden] {
+  display: none;
+}
+
+/* ---------- Footer ---------- */
+.mc-footer {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 3rem;
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: clamp(4rem, 10vh, 6rem) clamp(1.25rem, 4vw, 3rem) 6rem;
+  border-top: 1px solid var(--rule);
+}
+
+.mc-footer__brand img {
+  display: block;
+  width: 9rem;
+  height: auto;
+}
+
+.mc-footer__head {
+  margin: 0 0 1rem;
+  color: var(--gold);
+  font: 500 0.75rem/1.2 var(--body);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.mc-footer ul {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mc-footer a {
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.mc-footer a:hover {
+  color: var(--ink);
+}
+
+.mc-footer__contact .mc-note {
+  margin: 1rem 0 0;
+}
+
+.mc-footer__legal {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.mc-footer__legal p {
+  margin: 0;
+}
+
+/* ---------- 21+ check ---------- */
+.mc-agegate {
+  width: calc(100% - 2rem);
+  max-width: 26rem;
+  padding: clamp(2rem, 6vw, 3rem) clamp(1.5rem, 5vw, 2.5rem);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--raised);
+  color: var(--ink);
+  text-align: center;
+}
+
+.mc-agegate::backdrop {
+  background: rgb(18 13 14 / 0.94);
+  backdrop-filter: blur(6px);
+}
+
+.mc-agegate[open] {
+  animation: mc-gate-in 0.7s var(--ease-out);
+}
+
+@keyframes mc-gate-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.mc-agegate img {
+  display: block;
+  width: 7.5rem;
+  height: auto;
+  margin: 0 auto 1.5rem;
+}
+
+.mc-agegate h2 {
+  margin-bottom: 0.75rem;
+  font-size: 2rem;
+}
+
+.mc-agegate p {
+  margin: 0 0 1.75rem;
+  color: var(--ink-muted);
+}
+
+.mc-agegate__actions {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.mc-link[hidden] {
+  display: none;
+}
+
+/* The opening waits behind the 21+ check: no safety-net reveal meanwhile. */
+.mc-gate.mc-intro .mc-hero__word,
+.mc-gate.mc-intro [data-mc-intro] {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-agegate[open] {
+    animation: none;
+  }
+}
+
+/* ---------- Expansion: phones ---------- */
+@media (max-width: 720px) {
+  .mc-story,
+  .mc-mansfield {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .mc-story {
+    min-height: auto;
+  }
+
+  .mc-story__art img {
+    width: min(100%, 18rem);
+  }
+
+  .mc-story__copy .mc-story__sign {
+    justify-content: center;
+  }
+
+  .mc-arch--mansfield {
+    width: min(52vw, 13rem);
+  }
+
+  .mc-mansfield__copy p:not(.mc-eyebrow):not(.mc-mansfield__lede) {
+    margin-inline: auto;
+  }
+
+  .mc-members__list,
+  .mc-journeys__cols,
+  .mc-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-footer {
+    gap: 2.25rem;
   }
 }

@@ -366,3 +366,24 @@ Recorded from the Tactiq summary the user supplied:
 - The motif of sisterlocks as vineyard rows (growth) is already in the Her Vineyard illustration.
 - Open: membership details (billing, fulfilment, name), and the winemaker and distribution choice (she is still interviewing winemakers).
 - No photos of Chudney, Mansfield vector logo or new favicon art will be supplied. The site works without them: typographic and illustrated treatments instead.
+
+## 23. Expansion built (2026-12-29)
+
+Approved by the user ("Yes, build the expansion, South Africa is right"). The prototype now covers the client's requirements from the meeting summary (§22):
+
+| Section | What it does | Placeholder / to confirm |
+|---|---|---|
+| Navigation | Fixed header, solid band once scrolled; links to every section plus "Join the first pour". Under 1100px a full-screen menu (Esc closes, link closes). | — |
+| Our story (`#story`) | Her Vineyard illustration unveils from the bottom; copy on the Chappelle name, three generations, the vines-in-her-hair motif, the search for Black winemakers in South Africa. | **Copy is a draft for Chudney's approval.** |
+| Mansfield Cellars (`#mansfield`) | Page turns to parchment (#EEE3CB / #1B1713 / #5C3D24 / #9C7A42), Cinzel + IM Fell English wordmark. The 3D bottle makes a third stop: a half turn into an oak-lit arch wearing a code-drawn cream Mansfield label (label.js, style "mansfield"), with a glint. A brass smoke wisp draws itself on scroll. CTA pre-ticks the Merlot. | Woodcut porch art not used (no vector); the bootlegger line needs her OK. |
+| Founding membership (`#membership`) | Three numbered benefits: member pricing on scheduled shipments, first to pre-order, members' area after launch. CTA pre-ticks "Founding membership". | Name, pricing and schedule unknown; marked "being finalised". |
+| Wine journeys (`#journeys`) | South Africa, 2–11 December 2027. A gold line runs across ten day-dots on scroll. Wine education column. CTAs pre-tick the journey or tastings. | Itinerary detail. |
+| Sign-up | Links elsewhere pre-tick a choice and show "Noted: …" on step 1. List of what joining gets you replaces the illustration (now in Our story). Mansfield option renamed "Mansfield Cellars Merlot". | — |
+| Footer | Section links, email / WhatsApp / Instagram / Facebook, privacy and terms, 21+ line. | **All contact links and legal pages are placeholders.** |
+| 21+ check | Modal on first visit (localStorage `mc-age-ok`); Esc can't dismiss; "Not yet" shows a kind message and stays. The opening and the bottle's rise wait for "Yes". | Legal review of wording with the privacy policy. |
+
+Motion stays restrained: one reveal style for text, one for the illustration, and two scrubbed moments (smoke, journey line). Reduced motion shows everything at once, with no smoke draw and no turn.
+
+Tested (headless Chromium, desktop 1440×900 and Pixel 7, plus reduced motion): no console errors, no sideways scroll, gate shown once and remembered, phone menu opens/closes and jumps, prefill to done ("…the Mansfield Cellars Merlot is ready."), header band holds to the footer. Desktop timing in the software renderer is slower than a real GPU; real phones are still to be checked with the triple-tap readout.
+
+New modules: `src/bottle/gate.js`, `src/bottle/sections.js`. For the WordPress build these become blocks (Story, Sub-label, Membership, Journey, Footer) and the age gate a small plugin setting.

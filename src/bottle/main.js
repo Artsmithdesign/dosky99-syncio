@@ -3,13 +3,18 @@ import "@fontsource/cormorant-garamond/400-italic.css";
 import "@fontsource/cormorant-garamond/500.css";
 import "@fontsource/jost/400.css";
 import "@fontsource/jost/500.css";
+import "@fontsource/cinzel/latin-500.css";
+import "@fontsource/cinzel/latin-700.css";
+import "@fontsource/im-fell-english/latin-400-italic.css";
 import "./bottle.css";
 import { mount } from "./mount.js";
 import { mountSignup } from "./signup.js";
+import { mountSections } from "./sections.js";
 
 const root = document.querySelector("[data-mc-motion]");
 if (root) {
   mount(root, { showFps: new URLSearchParams(location.search).has("fps") });
+  mountSections(root);
 
   // Three quick taps on the concept tag show the frame-rate readout.
   let taps = [];
