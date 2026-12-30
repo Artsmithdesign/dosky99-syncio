@@ -10,6 +10,7 @@ import "./bottle.css";
 import { mount } from "./mount.js";
 import { mountSignup } from "./signup.js";
 import { mountSections } from "./sections.js";
+import { pushToInbox } from "../crm/inbox.js";
 
 const root = document.querySelector("[data-mc-motion]");
 if (root) {
@@ -26,4 +27,5 @@ if (root) {
 }
 
 const signup = document.querySelector("[data-mc-signup]");
-if (signup) mountSignup(signup);
+// Each sign-up also lands in the demo owner portal (portal.html).
+if (signup) mountSignup(signup, { onSubmit: pushToInbox });

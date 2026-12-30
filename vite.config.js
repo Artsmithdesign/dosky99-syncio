@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "index.html"),
         bottle: resolve(__dirname, "bottle.html"),
+        portal: resolve(__dirname, "portal.html"),
       },
     },
   },

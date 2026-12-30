@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#120D0E" />
+    <title>Cellar Door · Mahogany Chappelle owner portal (demo)</title>
+    <meta name="claude:search" content="Demo owner portal for a wine brand: dashboard with weekly sign-up chart and list sizes, contacts CRM with search, filters, bulk actions and a contact drawer, founding-member pipeline, mailing lists and saved segments, campaign composer with live preview and simulated sending, partner applications, settings, CSV export and live notifications. Sign-ups from the public site arrive in real time." />
+    <link rel="icon" href="mc/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/portal/main.js"></script>
+  </head>
+  <body>
+    <div class="cd" data-portal>
+      <aside class="cd-side">
+        <a class="cd-brand" href="#dashboard">
+          <img src="mc/crest.svg" alt="" width="600" height="640" />
+          <span><strong>Cellar Door</strong><small>Mahogany Chappelle</small></span>
+        </a>
+        <nav class="cd-nav" aria-label="Portal">
+          <a href="#dashboard" data-nav="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zm0 7h6v-5H4zm10 0h6v-9h-6zm0-16v5h6V4z"/></svg><span>Dashboard</span></a>
+          <a href="#contacts" data-nav="contacts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9c0-3.3 3.1-6 7-6s7 2.7 7 6zm15-9a3 3 0 1 0 0-6m1.5 15H22c0-2.6-1.7-4.8-4.2-5.6"/></svg><span>Contacts</span></a>
+          <a href="#members" data-nav="members"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><span>Members</span></a>
+          <a href="#lists" data-nav="lists"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Lists</span></a>
+          <a href="#campaigns" data-nav="campaigns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l9 7 9-7M3 6v12h18V6z"/></svg><span>Campaigns</span></a>
+          <a href="#partners" data-nav="partners"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11l3-3 3 2 4-4m-13 9l4 4 3-1 6-6-4-4M3 12l3 3"/></svg><span>Partners</span></a>
+          <a href="#settings" data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7.4-3a7.4 7.4 0 0 0-.1-1.3l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-2.2-1.3L14.4 3h-4l-.3 2.4A7.6 7.6 0 0 0 7.9 6.7l-2.4-1-2 3.4 2 1.6a7.4 7.4 0 0 0 0 2.6l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 2.2 1.3l.3 2.4h4l.3-2.4a7.6 7.6 0 0 0 2.2-1.3l2.4 1 2-3.4-2-1.6c.1-.4.1-.9.1-1.3z"/></svg><span>Settings</span></a>
+        </nav>
+        <a class="cd-side__site" href="bottle.html">View the website <span aria-hidden="true">↗</span></a>
+      </aside>
+
+      <div class="cd-main">
+        <header class="cd-top">
+          <p class="cd-demo"><strong>Demo</strong> Sample data, saved in this browser only. Nothing is sent.</p>
+          <div class="cd-top__actions">
+            <button class="cd-bell" type="button" aria-expanded="false" aria-controls="cd-notes" data-bell>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zm4 4h4"/></svg>
+              <span class="cd-sr">Notifications</span>
+              <span class="cd-bell__count" data-bell-count hidden></span>
+            </button>
+            <span class="cd-avatar" aria-hidden="true">C</span>
+          </div>
+          <section class="cd-notes" id="cd-notes" data-notes hidden aria-label="Notifications"></section>
+        </header>
+        <main class="cd-view" id="cd-view" tabindex="-1" data-view></main>
+      </div>
+    </div>
+
+    <dialog class="cd-drawer" data-drawer aria-label="Details" tabindex="-1"></dialog>
+    <dialog class="cd-modal" data-modal aria-label="Dialog"></dialog>
+    <div class="cd-toasts" data-toasts role="status" aria-live="polite" popover="manual"></div>
+  </body>
+</html>

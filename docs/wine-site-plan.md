@@ -396,3 +396,23 @@ New modules: `src/bottle/gate.js`, `src/bottle/sections.js`. For the WordPress b
 - **Depth behind flat sections:** membership has bordeaux glows and a faint crest watermark; the story has a gold double-arch outline with a glow behind the illustration and a grape prop; the journey has a dusk glow over a gold line drawing of the Cape mountains (Table Mountain's plateau) with vine rows; the footer a soft glow. All drift slightly with scroll; reduced motion keeps them still.
 - **Alignment:** membership benefits and journey columns use CSS subgrid, so numerals, headings, text and buttons sit on shared rows (measured equal to the pixel on desktop); both journey actions are now buttons; footer crest aligned to the headings' cap line.
 - **Unsplash photos for the journey: not yet in.** unsplash.com is behind bot protection that refuses automated access, the official API needs an access key in a format the credential form can't store, and the Unsplash connector was failing to connect (503). The journey section takes a photo with one line: `--journey-photo: url(...)` on `.mc-journeys`, under the same dusk wash.
+
+## 25. Owner portal demo: "Cellar Door" (2026-12-30)
+
+Asked for: a CRM with member and mailing-list management, plus demo notifications, so the product feels functional. It is sold as an independent business tool. Built as a second page of the demo (`portal.html`, `src/portal/`), linked from the site footer ("Owner portal").
+
+| Area | What works in the demo |
+|---|---|
+| Dashboard | Greeting, five key-number tiles (sign-ups vs the previous period, subscribed, founding membership, South Africa journey, partners waiting), sign-ups per day or week (7/30/90 days, hover tooltips, table view), next steps, list sizes, recent activity |
+| Contacts (CRM) | Search, filters (list, status, source), bulk select → add to list or export, add contact (with consent), contact panel: lists, subscription switch, membership stage, notes, activity timeline, delete |
+| Members | Waitlist → Invited → Founding member → Active board; invite one or all; founding members raise a notification |
+| Lists | Five lists with size, 30-day growth and last email; segment builder (list, wine, region, stage, join date) with a live count; saved segments |
+| Campaigns | Composer with live email preview as a real contact, `{first name}` merge, audience reach, save draft, send test, schedule, send now; opens and clicks climb over about a minute and report by notification |
+| Partners | Open/active/declined tabs, application panel, status, reply (moves New → In talks), notes |
+| Settings | Business details, notification switches per kind, desktop alerts (browser permission), simulated live activity switch, CSV downloads, reset demo |
+| Notifications | Bell with unread count and panel, toasts that sit above open panels, optional desktop alerts; live demo activity every 30–50 s while the tab is visible |
+
+- **Live link:** a sign-up on the website (`toCrm` record) is handed to the portal through `src/crm/inbox.js` (localStorage + BroadcastChannel). With both pages open it arrives in seconds with a toast; otherwise on the portal's next load. In WordPress this becomes a POST to the site's own endpoint.
+- **Data:** 164 seeded sample contacts, 8 sample partners, 4 campaigns; all emails on example.com/.net/.org; saved in the visitor's browser only, with a "Demo: nothing is sent" banner. Nothing leaves the browser.
+- **Checked:** desktop 1440 and Pixel 7, every view, no horizontal scroll, no console errors; the full site → portal sign-up path; focus is kept in fields while the list re-renders.
+- **Open question for the user:** "independent business tool" reads differently from the approved FluentCRM plan (§16). Either keep FluentCRM as the engine behind a branded Cellar Door screen in WordPress (cheaper, proven sending), or build the portal as its own product with its own sending service (more to build, resellable to other brands).
