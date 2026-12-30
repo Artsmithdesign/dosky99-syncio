@@ -416,3 +416,8 @@ Asked for: a CRM with member and mailing-list management, plus demo notification
 - **Data:** 164 seeded sample contacts, 8 sample partners, 4 campaigns; all emails on example.com/.net/.org; saved in the visitor's browser only, with a "Demo: nothing is sent" banner. Nothing leaves the browser.
 - **Checked:** desktop 1440 and Pixel 7, every view, no horizontal scroll, no console errors; the full site → portal sign-up path; focus is kept in fields while the list re-renders.
 - **Open question for the user:** "independent business tool" reads differently from the approved FluentCRM plan (§16). Either keep FluentCRM as the engine behind a branded Cellar Door screen in WordPress (cheaper, proven sending), or build the portal as its own product with its own sending service (more to build, resellable to other brands).
+
+## 26. Sign-up popup and a visible way into the portal (2026-12-30)
+
+- The sign-up buttons further down the page (Become a founding member, Wait for the Merlot, Save a seat, Hear about tastings) now open the sign-up in a popup instead of scrolling to it. The popup is titled with the button's words, keeps the pre-ticked choice and its "Noted" line, and runs the same three steps. It closes with ×, Esc or a click outside, and focus returns to the button. It is the same form, moved into the dialog and back, so progress carries over (`src/bottle/popup.js`). The header and hero "Join the first pour" buttons still scroll to the section. Without dialog support the buttons scroll as before.
+- The concept tag (bottom corner) now links to the owner portal: "Owner portal (CRM)". On phones it shortens to "Concept · Owner portal (CRM)".
