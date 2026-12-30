@@ -23,5 +23,6 @@ printf 'User-agent: *\nDisallow: /\n' > "$OUT/robots.txt"
 for f in $(grep -ho 'assets/[^"]*' "$OUT"/*.html | sort -u); do
   test -f "$OUT/$f" || { echo "missing $f" >&2; exit 1; }
 done
-(cd drop && zip -qr mahogany-chappelle-demo.zip mahogany-chappelle-demo)
+# index.html sits at the zip's root, so Netlify Drop can take the zip as is.
+(cd "$OUT" && zip -qrX ../mahogany-chappelle-demo.zip .)
 du -sh "$OUT" drop/mahogany-chappelle-demo.zip
