@@ -421,3 +421,18 @@ Asked for: a CRM with member and mailing-list management, plus demo notification
 
 - The sign-up buttons further down the page (Become a founding member, Wait for the Merlot, Save a seat, Hear about tastings) now open the sign-up in a popup instead of scrolling to it. The popup is titled with the button's words, keeps the pre-ticked choice and its "Noted" line, and runs the same three steps. It closes with ×, Esc or a click outside, and focus returns to the button. It is the same form, moved into the dialog and back, so progress carries over (`src/bottle/popup.js`). The header and hero "Join the first pour" buttons still scroll to the section. Without dialog support the buttons scroll as before.
 - The concept tag (bottom corner) now links to the owner portal: "Owner portal (CRM)". On phones it shortens to "Concept · Owner portal (CRM)".
+
+## 27. Candlelit scenes and the membership video (2026-12-30)
+
+The user supplied four images (1680×944) and a 5-second video of a candlelit toast.
+
+| Where | What | Why there |
+|---|---|---|
+| Founding membership | The video, muted, at 0.8× speed, on the right two-thirds, fading into the dark behind the heading. Its still (the group toast image) shows before it plays, between loops and as the fallback. | "A seat at the first table" over a table of friends toasting; the dark left side of the scene takes the heading |
+| Sign-up section | The long candlelit table, replacing the tasting-room photo | People at the far end, empty table in front: room for the form |
+| 21+ check | Two women toasting, people on the left, dark on the right | The first thing a visitor sees is the brand's feeling, not a black screen |
+| Sign-up popup | The second long-table shot, dimmed | Opening the popup feels like taking a seat at the table |
+
+- **Video handling:** audio removed, 1280 px, 297 KB WebM / 472 KB MP4 (from 3.4 MB). Loaded only when the membership section comes near; pauses off screen; fades back to the still before each restart so the short clip never visibly jumps. Not loaded at all for reduced motion or data-saver. Phones get the same video, cropped to the faces and fading out under the heading.
+- The crest watermark in membership is retired (it competed with the scene); the unused tasting-room wide image is removed.
+- Checked on desktop 1440, Pixel 7 and reduced motion: no errors, no sideways scroll, text readable over every scene.

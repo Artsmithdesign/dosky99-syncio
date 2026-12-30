@@ -366,8 +366,9 @@ h3 {
   inset: 0 calc(50% - 50vw);
   z-index: -1;
   background:
-    linear-gradient(var(--velvet), rgb(18 13 14 / 0.5) 30%, rgb(18 13 14 / 0.62) 70%, var(--velvet)),
-    url("./img/room-wide.webp") 50% 100% / cover;
+    linear-gradient(var(--velvet), rgb(18 13 14 / 0.42) 26%, rgb(18 13 14 / 0.6) 72%, var(--velvet)),
+    linear-gradient(90deg, rgb(18 13 14 / 0.55), transparent 45%, transparent 60%, rgb(18 13 14 / 0.35)),
+    url("./img/table-long.webp") 50% 40% / cover;
 }
 
 .mc-reserve h2 {
@@ -654,8 +655,10 @@ h3 {
 }
 
 .mc-popup::backdrop {
-  background: rgb(18 13 14 / 0.86);
-  backdrop-filter: blur(6px);
+  background:
+    linear-gradient(rgb(18 13 14 / 0.72), rgb(18 13 14 / 0.84)),
+    url("./img/table-candles.webp") 50% 40% / cover,
+    var(--velvet);
 }
 
 .mc-popup[open] {
@@ -1559,8 +1562,10 @@ h3 {
 }
 
 .mc-agegate::backdrop {
-  background: rgb(18 13 14 / 0.94);
-  backdrop-filter: blur(6px);
+  background:
+    linear-gradient(90deg, rgb(18 13 14 / 0.35), rgb(18 13 14 / 0.6) 45%, rgb(18 13 14 / 0.82)),
+    url("./img/toast-pair.webp") 30% 40% / cover,
+    var(--velvet);
 }
 
 .mc-agegate[open] {
@@ -1670,6 +1675,60 @@ h3 {
     radial-gradient(60% 70% at 88% 18%, rgb(122 31 51 / 0.32), transparent 70%),
     radial-gradient(45% 55% at 8% 100%, rgb(107 42 31 / 0.22), transparent 70%);
   border-top: 1px solid var(--rule);
+}
+
+/* Membership scene: the toast (video, or its still) on the right, the
+   heading over the dark space on the left, darkened under the list. */
+.mc-members__scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.mc-members__scene img,
+.mc-members__scene video {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 72%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 30%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%);
+  mask-image: linear-gradient(90deg, transparent, #000 38%);
+}
+
+.mc-members__scene video {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.mc-members__scene video.is-playing {
+  opacity: 1;
+}
+
+.mc-members__scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(18 13 14 / 0.75) 0%, rgb(18 13 14 / 0.35) 45%, rgb(18 13 14 / 0.05) 75%, rgb(18 13 14 / 0.3)),
+    linear-gradient(var(--velvet), transparent 16%, transparent 38%, rgb(18 13 14 / 0.88) 60%, var(--velvet));
+}
+
+@media (max-width: 760px) {
+  .mc-members__scene img,
+  .mc-members__scene video {
+    width: 100%;
+    height: 62%;
+    object-position: 75% 30%;
+    -webkit-mask-image: linear-gradient(#000 55%, transparent);
+    mask-image: linear-gradient(#000 55%, transparent);
+  }
+
+  .mc-members__scene::after {
+    background: linear-gradient(rgb(18 13 14 / 0.55), rgb(18 13 14 / 0.7) 35%, rgb(18 13 14 / 0.9) 60%, var(--velvet));
+  }
 }
 
 .mc-watermark {
