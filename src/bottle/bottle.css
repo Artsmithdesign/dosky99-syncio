@@ -169,12 +169,21 @@ h3 {
 .mc-brand img {
   display: block;
   width: auto;
-  height: clamp(2.25rem, 4vw, 3rem);
+  height: clamp(3rem, 5vw, 4.5rem);
   transition: height 0.35s ease;
 }
 
 .is-scrolled .mc-brand img {
-  height: clamp(2rem, 3vw, 2.5rem);
+  height: clamp(2.6rem, 3.6vw, 3.4rem);
+}
+/* Between the phone menu and wide desktops the full nav needs the room. */
+@media (min-width: 1101px) and (max-width: 1320px) {
+  .mc-brand img {
+    height: 2.9rem;
+  }
+  .is-scrolled .mc-brand img {
+    height: 2.6rem;
+  }
 }
 
 .mc-brand {
@@ -1094,6 +1103,7 @@ h3 {
 .mc-nav__list {
   display: flex;
   align-items: center;
+  white-space: nowrap;
   gap: clamp(1.25rem, 2.2vw, 2.25rem);
   margin: 0;
   padding: 0;
