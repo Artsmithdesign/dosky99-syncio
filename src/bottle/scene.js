@@ -100,10 +100,34 @@ export async function createBottleScene(canvas, varietals, labels, { pixelRatio 
     clearcoat: 1,
     clearcoatRoughness: 0.05,
   });
+  // The shoulder and neck caught the brightest studio reflections and read
+  // as chrome. Fade the glass's reflections down from the shoulder up,
+  // leaving the body (and the label's sheen) as it was.
+  const SHOULDER_START = 2.4 - BOTTLE_HEIGHT / 2;
+  const SHOULDER_END = 2.85 - BOTTLE_HEIGHT / 2;
+  glass.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying float vBottleY;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvBottleY = position.y;");
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying float vBottleY;")
+      .replace(
+        "#include <lights_fragment_end>",
+        `#include <lights_fragment_end>
+        float topDim = mix(1.0, 0.12, smoothstep(${SHOULDER_START.toFixed(3)}, ${SHOULDER_END.toFixed(3)}, vBottleY));
+        reflectedLight.directSpecular *= topDim;
+        reflectedLight.indirectSpecular *= topDim;
+        #ifdef USE_CLEARCOAT
+          clearcoatSpecularDirect *= topDim;
+          clearcoatSpecularIndirect *= topDim;
+        #endif`,
+      );
+  };
   // Flat print, no gloss: the label must read as paper, not foil.
   const paper = new MeshStandardMaterial({ roughness: 0.82, metalness: 0 });
-  // Black foil capsule to match the black label on every varietal.
-  const foil = new MeshStandardMaterial({ color: 0x0f0c0d, roughness: 0.6, metalness: 0.2 });
+  // Black capsule to match the black label on every varietal: matte, so the
+  // top of the bottle does not glare.
+  const foil = new MeshStandardMaterial({ color: 0x0f0c0d, roughness: 0.85, metalness: 0, envMapIntensity: 0.5 });
 
   const bottle = new Group();
   const half = BOTTLE_HEIGHT / 2;

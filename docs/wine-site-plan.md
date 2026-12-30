@@ -438,3 +438,9 @@ The user supplied four images (1680×944) and a 5-second video of a candlelit to
 - Checked on desktop 1440, Pixel 7 and reduced motion: no errors, no sideways scroll, text readable over every scene.
 
 **Update, same day: the video moves to the hero.** At the user's request the candlelit toast now plays behind the whole hero instead of the black, dimmed most on the headline side and fading into the collection at the foot. Membership keeps the still of the same scene, so the clip plays only once on the page. The video downloads only after the page has finished loading, plays while the hero is in view and pauses once the visitor scrolls on; reduced motion and data-saver keep the still. Checked on desktop 1440, Pixel 7 and reduced motion: no errors, no sideways scroll, headline and bottle readable.
+
+## 28. Calmer bottle tops and mockup instructions (2026-12-30)
+
+- The user found the bottle tops too shiny. The glass now fades its reflections from just above the label to about 12% at the neck (a shader tweak in `scene.js`); the capsule is matte black instead of slightly metallic. The body and label sheen are unchanged.
+- Header logo enlarged (72 px tall on desktop, 48 px on phones, 46 px between 1101 and 1320 px so the nav stays on one line).
+- Mockup instructions for device, product and lifestyle mockups are in `docs/mockups/mockup-instructions.md`, with 12 clean screenshots in `docs/mockups/screens/`.
