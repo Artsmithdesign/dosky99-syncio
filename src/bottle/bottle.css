@@ -68,6 +68,51 @@ h3 {
     var(--raised);
 }
 
+/* Hero scene: the candlelit toast behind everything, dimmed so the
+   headline and the bottle stay first. Dark on the text side, darker at
+   the foot so the hero melts into the collection. */
+.mc-hero__scene {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: var(--velvet);
+}
+.mc-hero__scene img,
+.mc-hero__scene video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 30%;
+}
+.mc-hero__scene video {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.mc-hero__scene video.is-playing {
+  opacity: 1;
+}
+.mc-hero__scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(18 13 14 / 0.9) 0%, rgb(18 13 14 / 0.72) 38%, rgb(18 13 14 / 0.4) 62%, rgb(18 13 14 / 0.55)),
+    linear-gradient(rgb(18 13 14 / 0.55), transparent 22%, transparent 70%, var(--velvet));
+}
+@media (max-width: 760px) {
+  .mc-hero__scene img,
+  .mc-hero__scene video {
+    object-position: 72% 30%;
+  }
+  .mc-hero__scene::after {
+    background:
+      linear-gradient(rgb(18 13 14 / 0.6), rgb(18 13 14 / 0.62) 45%, rgb(18 13 14 / 0.82) 75%, var(--velvet));
+  }
+}
+
 /* Line-art props: decoration only, they drift with the scroll. */
 .mc-prop {
   position: absolute;
@@ -1686,8 +1731,7 @@ h3 {
   overflow: hidden;
 }
 
-.mc-members__scene img,
-.mc-members__scene video {
+.mc-members__scene img {
   position: absolute;
   inset: 0 0 0 auto;
   width: 72%;
@@ -1696,15 +1740,6 @@ h3 {
   object-position: 60% 30%;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%);
   mask-image: linear-gradient(90deg, transparent, #000 38%);
-}
-
-.mc-members__scene video {
-  opacity: 0;
-  transition: opacity 0.9s ease;
-}
-
-.mc-members__scene video.is-playing {
-  opacity: 1;
 }
 
 .mc-members__scene::after {
@@ -1717,8 +1752,7 @@ h3 {
 }
 
 @media (max-width: 760px) {
-  .mc-members__scene img,
-  .mc-members__scene video {
+  .mc-members__scene img {
     width: 100%;
     height: 62%;
     object-position: 75% 30%;
